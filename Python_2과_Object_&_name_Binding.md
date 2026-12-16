@@ -116,8 +116,20 @@ HELLO
 ### 예제 5 : 다음 코드 결과를 확인하고 Name binding 개념을 이해하라
 * Assignment에 의해 생성되는 name은 변수처럼 사용된다
 
-|<python><code>a = 2020<br>b = 2020<br>print(id(2020), id(a), id(b))</code>||
-|:--|:--|
+<table>
+    <thead>
+        <tr>
+            <th align="center">Source Code</th>
+            <th align="center">실행 결과</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>a = 2020<br>b = 2020<br>$$\text{print(id(2020), id(a), id(b))}$$</td>
+            <td>2003966272112<br>2003966272112<br>2003966272112</td>
+        </tr>
+    </tbody>
+</table>
 
 ### Namespace와 Name Resolution
 
@@ -165,10 +177,35 @@ print(globals()) # <- Global namespace의 name, reference를 {name : reference} 
 ## 4. Assignment와 Name Binding
 > Assignment와 augmented assignment의 종류는 다음과 같다
 
-|분류|기호|예|설명|
-|:-:|:-:|:-:|---|
-|assignment|=|a = 10| a에 객체 10을바인딩|
-|augmented<br>assignment|**=, +=, -=, //=, /=, %=, <<=, >>-, %=, \|=, ^=|a +=10|a에 a + 10 결과 객체를 바인딩|
+<table>
+    <thead>
+        <tr>
+            <th align="center">분류</th>
+            <th align="center">기호</th>
+            <th align="center">예</th>
+            <th align="center">설명</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td align="center">assignment</td>
+            <td align="center">=</td>
+            <td align="center">a = 10</td>
+            <td align="center">a에 객체 10을 바인딩</td>
+        </tr>
+        <tr>
+            <td>augmented</td>
+            <td rowspan="2" align="center">**=, +=, -=, //=, /=, %=, <<=, >>-, %=, \|=, ^=</td>
+            <td rowspan="2" align="center">a += 10</td>
+            <td rowspan="2" align="center">a에 a + 10 결과 객체를 바인딩</td> 
+        </tr>
+        <tr>
+            <td align="center">assignment</td>
+        </tr>
+    </tbody> 
+</table>
+
+
 
 > 식과 문은 문법적으로 사용 위치가 다르다<br>
 > 식 : 한 개의 객체로 될 수 있는 것
