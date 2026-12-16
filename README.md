@@ -1,1 +1,24 @@
-# Practice-Python
+# Python
+
+<table>
+    <thead>
+        <tr>
+            <th align="center">단원</th>
+            <th align="center">주요 내용</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><a href="" target="_blank" rel="noopener noreferrer"><strong>1과. 기본 상수, 변수, 연산자와 입출력</strong></a></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td><a href="https://github.com/ykd330/Practice-Python/blob/main/Python_2%EA%B3%BC_Object_%26_name_Binding.md" target="_blank" rel="noopener noreferrer"><strong>2과. Object & Name Binding</strong></a></td>
+            <td>Python의 변수, 함수, 클래스의 구조 및 작동 방식</td>
+        </tr>
+        <tr>
+            <td><a href="https://github.com/ykd330/Practice-Python/blob/main/Python_3%EA%B3%BC_Iterable_Type.md" target="_blank" rel="noopener noreferrer"><strong>3과. Iterable Type</strong></a></td>
+            <td>List, Tuple, Dictionary, Set의 특징, Pack, Unpack, Item, dictionary를 활용한 Lookup Table</td>
+        </tr>
+    </tbody>
+</table>
