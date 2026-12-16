@@ -20,5 +20,10 @@
             <td><a href="https://github.com/ykd330/Practice-Python/blob/main/Python_3%EA%B3%BC_Iterable_Type.md" target="_blank" rel="noopener noreferrer"><strong>3과. Iterable Type</strong></a></td>
             <td>List, Tuple, Dictionary, Set의 특징, Pack, Unpack, Item, dictionary를 활용한 Lookup Table</td>
         </tr>
+        <tr></tr>
+        <tr>
+            <td><a href="" target="_blank" rel="noopener noreferrer"><strong>자습 코드 모음</strong></a></td>
+            <td align="center">Python 자습 코드 모음</td>
+        </tr>
     </tbody>
 </table>
