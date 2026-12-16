@@ -290,9 +290,8 @@ print(x)
 del float
 ```
 
-동작 분석
 <details>
-$$\text{코드 실행 분석도}$$
+    <summary>$$\text{코드 실행 분석도}$$</summary>
 
 ```mermaid
 sequenceDiagram
