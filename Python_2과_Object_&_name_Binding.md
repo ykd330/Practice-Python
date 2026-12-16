@@ -353,7 +353,7 @@ sequenceDiagram
     InterPriter ->> globalNamespace: 변수 'x' 검색 및 id 요청
     globalNamespace ->> InterPriter: 변수 'x' 없음
     InterPriter ->> built-in: 변수 'x' 검색 및 id 요청
-    InterPriter ->> built-in: 변수 'x' 없음
+    built-in ->> InterPriter: 변수 'x' 없음
     InterPriter ->> User: Error 출력
 ```
 </details>
