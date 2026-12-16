@@ -1,4 +1,6 @@
 # Python
+---
+## 학습내용
 
 <table>
     <thead>
