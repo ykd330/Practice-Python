@@ -229,6 +229,15 @@ print(keyword.kwlist)
 
 ## 6. Namespace에서 Name 제거
 ### 예제 10 : 다음 코드의 오류를 분석하라
+
+```py
+x = y # y는 namespace에 등록되지 않음
+a += 1 # a += 1은 a = a + 1로 해석 - a가 namespace에 등록되지 않음
+print(a, x)
+```
+
+
+
 ### 예제 11 : 다음 코드의 동작을 분석하라
 
 ```py
@@ -353,7 +362,7 @@ sequenceDiagram
     InterPriter ->> globalNamespace: 변수 'x' 검색 및 id 요청
     globalNamespace ->> InterPriter: 변수 'x' 없음
     InterPriter ->> built-in: 변수 'x' 검색 및 id 요청
-    built-in ->> InterPriter: 변수 'x' 없음
+    InterPriter ->> built-in: 변수 'x' 없음
     InterPriter ->> User: Error 출력
 ```
 </details>
