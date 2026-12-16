@@ -209,8 +209,6 @@ print(t1,t2,t3,l1,l2,l3,s1,s2,s3,d1,d2,d3,c1,c2,c3)
 1 2 3 1 2 3 1 2 3 a b c s t r
 ```
 
-### 예제 10 : dict view
-
 ### 예제 10 dict의 경우 key와 valus가 튜블 쌍으로 구성되어 있는 구조
   * keys()
   * valuse()
