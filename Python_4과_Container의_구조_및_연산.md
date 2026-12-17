@@ -273,3 +273,219 @@ print(a,b,c , sep = '\n')
 [[3], [3], [3]]
 [[4, 0, 0], [4, 0, 0], [4, 0, 0]]
 ```
+
+## 7. Sequence 타입의 Slicing 연산
+> Slicing은 일부분을 복사하여 원본과 동일한 타입의 Instance를 생성한다.
+
+### 예제 10 : 다음 예제의 결과를 분석하고 sicing 연산을 이해하라
+
+<table>
+    <thead>
+        <tr>
+            <th colspan="2">s: sequence type iterable, m, n, k : 정수</th>
+        </tr>
+        <tr> 
+            <th>연산</th>
+            <th>설명</th>
+        </th>
+    </thead>
+    <tbody>
+        <tr>
+            <td align="center">s[m:n]</td>
+            <td>m번 item부터 1씩 증가하면서 n보다 같거나 커지면 slicing을 종료한다<br>m 생략 -> 0번 item부터, n 생략 -> 끝까지</td>
+        </tr>
+        <tr>
+            <td align="center">s[m:n:k]</td>
+            <td>k(step)가 양수 : m부터 k씩 증가하면서 n보다 같건 커지면 slicing 종료<br>m 생략 ->0번 item부터, n 생략 -> 끝까지<br>k(step)가 음수 : m부터 k씩 감소하면서 n보다 같거나 작아지면 slicing 종료<br>m생략 -> 끝 item부터,n 생략 -> 0번item까지</td>
+        </tr>
+    </tbody>
+</table>
+
+> Source Code
+```py
+a = [0, 1, 2, 3, 4, 5, 6]
+b = a[1:3]
+
+print(a[:], a[2:], a[:5], sep ='\n')
+print(a[1:-2], a[::2], sep ='\n')
+print(a[::-1], a[:3:-2], sep ='\n')
+print(a[3::-1], a[-4:-1], sep ='\n')      
+print(a[:-4:-1], b, b[1:4], sep ='\n')
+```
+> 실행 결과
+```
+[0, 1, 2, 3, 4, 5, 6] # <- list 'a' 출력
+[2, 3, 4, 5, 6] # <- list 'a'의 3번 째 요소부터 출력
+[0, 1, 2, 3, 4] # <- list 'a'의 5번 째 요소까지 출력
+[1, 2, 3, 4] # <- list 'a'의 2번 째 요소부터 5번 째 요소까지 출력
+[0, 2, 4, 6] # <- list 'a'의 요소를 한 칸씩 뛰어서 출력
+[6, 5, 4, 3, 2, 1, 0] # <- list 'a'의 마지막 요소부터 출력
+[6, 4] # <- list 'a'의 마지막 요소부터 한 칸씩 뛰어서 3번 째 요소까지 출력
+[3, 2, 1, 0]
+[3, 4, 5]
+[6, 5, 4]
+[1, 2]
+[2]
+```
+
+## 8. Mutable Sequence 타입 연산 및 Method
+> Mutable Sequence - list
+
+<table>
+    <thead>
+        <tr>
+            <th colspan="2">s: sequence type iterable | m, n, k : 정수</th>
+        </tr>
+        <tr>
+            <th>연산 및 함수</th>
+            <th>설명</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>s += t<br>s.extend(t)</td>
+            <td>s에 iterable t를 연결하여 container의 slot을 확장<br>s는 mutable sequence이어야 하지만 t는 iterable이면 모두 가능하다</td>
+        </tr>
+        <tr>
+            <td>s *= n</td>
+            <td>s * n로 s의 container의 slot을 확장</td>
+        </tr>
+        <tr>
+            <td></td>
+        </tr>
+    </tbody>
+</table>
+
+<------>
+
+### 예제 11 : list 연산 및 Method 이해
+> Source Code
+```py
+l = [1,2]
+print(id(l), l, sep = '\n')
+
+l.append((-1,'lee'))
+l += (5,'kim')
+l.extend([7,8])
+print(id(l), l, sep = '\n')
+
+l[:] = [1,2,3,4]
+print(id(l), l, sep = '\n')                
+
+l[1:3:] = [20,30,40]
+print(id(l), l, sep = '\n')
+
+l[::2] = ('a','bc','def')
+print(id(l), l, sep = '\n')
+
+del l[1:3]
+print(id(l), l, sep = '\n')
+
+del l[:]
+print(id(l), l, sep = '\n')
+
+l.append('lee')
+l.extend('kim')
+print(id(l), l, sep = '\n')
+
+l.reverse()
+print(id(l), l, sep = '\n')
+
+x = l.copy()
+y = l[::-1]
+print(x, y, sep = '\n')
+
+l.clear()
+print(id(l), l, sep = '\n')
+```
+> 실행 결과
+```
+2355240631424
+[1, 2]
+2355240631424
+[1, 2, (-1, 'lee'), 5, 'kim', 7, 8]
+2355240631424
+[1, 2, 3, 4]
+2355240631424
+[1, 20, 30, 40, 4]
+2355240631424
+['a', 20, 'bc', 40, 'def']
+2355240631424
+['a', 40, 'def']
+2355240631424
+[]
+2355240631424
+['lee', 'k', 'i', 'm']
+2355240631424
+['m', 'i', 'k', 'lee']
+['m', 'i', 'k', 'lee']
+['lee', 'k', 'i', 'm']
+2355240631424
+[]
+```
+
+## 9. list copy Method와 copy 모듈의 copy 함수
+> copy method : 얕은 복사본을 생성 - 1레벨 slot만 복사
+> copy module의 함수 : object의 복사본 생성
+* copy.copy(obj) - 얕은 복사
+* copy.deepcopy(obj) - 깊은 복사(완전 독립적인 copy)
+  
+※복사의 대상이 완전 immutable하면 복사 하지 않는다.
+
+### 예제 12 : 이중 list를 다양한 방법으로 copy한 다음 코드의 결과를 분석하라
+```py
+import copy
+
+l1 = [[1,2],[3,4]]
+l2 = l1.copy()
+l3 = copy.copy(l1)
+l4 = copy.deepcopy(l1)
+
+l1[0][0] = 10
+
+print(id(l1[0]),l1,sep='\n')
+print(id(l2[0]),l2,sep='\n')
+print(id(l3[0]),l3,sep='\n')
+print(id(l4[0]),l4,sep='\n')
+```
+> 실행 결과
+```
+1822601626944
+[[10, 2], [3, 4]]
+1822601626944
+[[10, 2], [3, 4]]
+1822601626944
+[[10, 2], [3, 4]]
+1822602408128
+[[1, 2], [3, 4]]
+```
+
+
+## 10. Iterable의 item 존재 여부 판단 연산
+> 다음 연산자들은 특정 값이 item으로 존재하는지 판단하는데 사용
+
+> it : iterable 타입, x : 임의 객체
+|연산|설명|
+|---|---|
+|x in it|it의 item 중 하나가 x와 같으면 True, 그렇지 않으면 False|
+|x not in it|it의 item 중 하나가 x과 같으면 False, 그렇지 않으면 True|
+
+### 예제 13 : 다음 코드의 동작을 예측하고 in, not in 연산을 이해하라
+> Source Code
+```py
+t = ([1,2,3,1], {1,2}, (1,2,3))
+l = [[1,2,3,1], {1,2}, (1,2,3)]
+s = {1, 3, 5}
+d = {'a':1, 'b':2, 'c':3}
+r = range(1, 5)
+
+print({1,2} in t, (1,3) in l, 3 not in s, 'a' in d, 3 in r)
+print(('a',1) in d.items(), 2 in d.values(), 'c' in d.keys())
+```
+> 실행 결과
+```
+True False False True True
+True True True
+```
+
+
