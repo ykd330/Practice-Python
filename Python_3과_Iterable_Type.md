@@ -3,19 +3,39 @@
 ## 1. 필수 iterable 타입의 종류
 > Iterable은 자료를 집합으로 관리하며 container, range, iterator가 있다.
 
-* Immutable
-  * str : Sequence 타입
-  * tuple : Sequence 타입
-    * Item이 저장되는 순서가 정해져 있음
-    * index를 상ㅇ하여 개별 item 접근 가능
-    * index : 0 ~ (n-1)까지 n개 item의 개별 번호
-* Mutable
-  * set : Set 타입
-    * 순서 없음, 개별 요소 접근 불가, 동일 item 불가
-  * dict : Mapping 타입
-    * 순서 없음, ket를 사용하여 개별 요소 접근
-  * list : Sequence 타입
-    * 'Immutable과 동일'
+<table> 
+  <thead>
+    <th>수정 가능성</th>
+    <th>타입</th>
+    <th>분류</th>
+    <th>설명</th>
+  </thead>
+  <tbody>
+    <tr>
+      <td rowspan="2">Immutable</td>
+      <td>str</td>
+      <td rowspan="3">sequence 타입</td>
+      <td rowspan="3">Item이 저장되는 순서가 정해져 있음<br>index를 상ㅇ하여 개별 item 접근 가능<br>index : 0 ~ (n-1)까지 n개 item의 개별 번호</td>
+    </tr>
+    <tr>
+      <td>tuple</td>
+    </tr>
+    <tr>
+      <td rowspan="3">Mutable</td>
+      <td>list</td>
+    </tr>
+    <tr>
+      <td>set</td>
+      <td>Set 타입</td>
+      <td>순서 없음, 개별 요소 접근 불가, 동일 item 불가</td>
+    </tr>
+    <tr>
+      <td>dict</td>
+      <td>Mapping 타입</td>
+      <td>순서 없음, key를 사용하여 개별 요소 접근</td>
+    </tr>
+  </tbody>
+</table>
 
 ## 2. container 생성
 |타입|display기호|변환함수|빈 container|item한 개|특징|
