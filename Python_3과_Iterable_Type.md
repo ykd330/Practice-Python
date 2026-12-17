@@ -322,6 +322,7 @@ print(t3, t4, l3, l4, sep='\n')
 ## 10. dict 변환 함수 이해
 * dict 변환함수는 key, value 쌍을 받아야 dict로 생성
   * 순서대로 item으로 생성하며 새로 들어온 key가 없으면 생성, 있으면 value 갱신
+  * key-value는 list[a, b], tuple(a, b) 등 에서 'a' 값이 key, 'b' 값이 value
 
 ### 예제 15 : dict 변환 함수
 > Source Code
@@ -386,13 +387,14 @@ HIGH
 ```
 
 ## 12. range 함수
+> 연속형 / 수정 불가능한 sequence
 
 ### 예제 18 : range 함수
 > range 함수 -> iterable(immutable sequence) 생성
 
 <table>
   <thead>
-    <tr>
+    <tr background-color="#000000">
       <th>함수</th>
       <th>예</th>
       <th>기능</th>
@@ -420,6 +422,62 @@ HIGH
     </tr>
   </tbody>
 </table>
+
+* range는 생성 규칙이므로 자체를 인쇄하면 item들이 아닌 range 자체가 인쇄된다.
+  * 생성 규칙을 갖고 있으므로 범위 및 아이템 수와 무관하게 크기는 동일하다.
+<table>
+  <thead>
+    <tr>
+      <th>Source Code</th>
+      <th>실행 결과</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>import sys<br><br>print(range(5))<br>print(sys.getsizeof(range(100)))<br>print(sys.getsizeof(range(100000000)))</td>
+      <td>range(0, 5)<br>48<br>48</td>
+    </tr>
+  </tbody>
+</table>
+
+### 19 : range 함수의 속성
+> range는 range 타입을 리턴하며 range는 iterable type이다.
+
+* 다른 container(list, tuple, str, set, dict 등) 과 마찬가지로 활용 가능
+  * step이 양수 : start부터 stop까지 step씩 증가하면서 stop과 같거나 커지면 종료
+    * range(0, 5, 2) : -> [0, 2, 4]
+  * step이 음수 : start부터 stop까지 step씩 감소하면서 stop과 같거나 작아지면 종료
+    * range(5, 0, 2) : -> [5, 3, 1]
+* ※실수는 지원하지 않는다
+
+> Source Code
+```py
+a = range(1,5)
+b, c = range(2)
+d, *e, f = a
+
+print(a[1], b, c)
+print(d, e, f)
+print(a)
+print(*a)
+
+print(*range(5))
+print(*range(2,5))
+print(*range(0,6,2))
+print(*range(4,-1,-1))
+```
+
+> 실행 결과
+```
+2 0 1
+1 [2, 3] 4
+range(1, 5)
+1 2 3 4
+0 1 2 3 4
+2 3 4
+0 2 4
+4 3 2 1 0
+```
 
 ---
 
