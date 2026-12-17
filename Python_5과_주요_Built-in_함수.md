@@ -1,0 +1,393 @@
+# 5과. 주요 Built-in 함수
+
+## 1. 주요 Built-in 함수 1
+
+<table>
+    <thead>
+        <tr>
+            <th>함수</th>
+            <th>기능</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>    
+            <td>abs()</td>
+            <td>절대값 반환</td>
+        </tr>
+        <tr>
+            <td>pow(v, e [,m])</td>
+            <td>v의 e 지수승 값을 반한, m이 있으면 결과를 % m 한 결과 반환
+        </tr>
+        <tr>
+            <td>divmod(a,b)</td>
+            <td>a // b, a %  b 결과를 튜플로 반환</td>
+        </tr>
+        <tr>
+            <td>max(... [, key])<br>min(...[, key])</td>
+            <td>여러 값들 중 가장 크거나 작은 값 반환<br>iterable을 전달하면 item중 가장 크거나 작은 값을 반환한다. </td>
+        </tr>
+        <tr>
+            <td>round(x [, d])</td>
+            <td>d가 음수 또는 0 : 정수부 d 자리 만큼 0으로 만들고 윗자리는 round<br>d가 양수 : 소수부 d 자리에서 round 처리 (반올림 함수가 아님에 주의)</td>
+        </tr>
+    </tbody>
+</table>
+
+### 예제 1. iterable이 아닌 object에 사용하는 대표적인 built-in 함수
+> Source Code
+```py
+print(abs(-3), abs(-3.8))
+print(pow(20, 3), pow(4, 2, 3))
+
+a, b = divmod(10,3)
+print(a, b)
+print(divmod(10,3))
+
+print(max(1,  3.4,  5.7), min(1, -3.4, -5.7))
+print(max([10, 20, -2]),  min('kim', 'kang'))
+```
+> 실행 결과
+```
+3 3.8
+8000 1
+3 1
+(3, 1)
+5.7 -5.7
+20 kang
+```
+
+### 예제 2 : 가까운 값으로 rounding하는 round 함수의 기능을 이해하라
+> 정수로 rounding될 때 거리가 동일하면 짝수 값이 되도록 rounding 시킴
+> Source Code
+```py
+print(round(3.37), round(3.73), round(-3.37), round(-3.73))
+print(round(3.5),  round(4.5),  round(-3.5),  round(-4.5))
+print(round(1236, -2), round(3.745, 1))
+```
+> 실행 결과
+```
+3 4 -3 -4
+4 4 -4 -4
+1200 3.7
+```
+
+### 예제 3 : eval
+> 문자열화 되어 있는 수식을 계산하여 결과를 반환
+
+> Source Code
+```py
+print(eval('1+2'))
+print(eval("'good ' + 'morning'"))
+print(eval('max(1,2,3)'))
+
+s = '[10, 20, -5]'
+l = eval(s)
+print(min(l))
+```
+> 실행 결과
+```
+3
+good morning
+3
+-5
+```
+
+## 2. Iterable 관련 Built-in 함수
+> Iterable 타입에 자주 사용되는 대표적인 built-in 함수들은 다음과 같다
+
+<table>
+    <thead>
+        <tr>
+            <th colspan="2">it: iterable 타입, con: container 또는 range 타입, obj: 객체, x: 정수</th>
+        </tr>
+        <tr>
+            <th>함수</th>
+            <th>기능</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>len(con)</td>
+            <td>전달된 con item들의 개수 반환<tr>iterator 타입은 전달 받을 수 없다</td>
+        </tr>
+        <tr>
+            <td>sum(it [, start])</td>
+            <td>전달된 it item들의 합 반환<br>start: 초기값, 생략시 0</td>
+        </tr>
+        <tr>
+            <td>sorted(it [, key, reverse])</td>
+            <td>item들을 오름차순으로 정렬한 결과를 list로 반환한다.<br>전달된 원본은 변경하지 않으며 원본을 복사한 후 정렬하여 반환한다<br>reverse: reverse = True(내림차순) -> default는 오름차순
+        </tr>
+        <tr>
+            <td>max(... [, key, default])<br>min(... [, key, default])</td>
+            <td>여러 값들 또는 iterable item들 중 가장 크거나 작은 값 반환<br> 대소비교 기준 판별을 위한 함수<br>default: 빈 iterable일 경우 ValueError 발생 대신 반환할 값 지정
+        </tr>
+    </tbody>
+</table>
+
+### 예제 4 : 다음 코드 오류를 제거하고 실행결과를 예측하라
+> 다중 container의 len, max, min의 출력
+
+> Source Code
+```py
+t1 = (1,4,2,3)
+t2 = ((1,2,3),(1,3),(0,))
+l1 = [1,4,2,3]
+l2 = ('kim','ko','han')
+
+print(len(t1),len(t2),len(t2[0]),len(l1),len(l2),len(l2[0]))
+print(min(t1),max(t2),max(t2[0]),min(l1),max(l2),max(l2[0]))
+
+print(sum(t1),sum(t1, 10),sum(t2[0]),sum(l1))
+#print(sum(t2),sum(l2)) <- sum함수의 default 시작인 0에 tuple과 문자열을 + 연산 시도 - Error
+
+s1 = sum(t2, ())
+print(s1)
+
+x1 = sorted(t1)
+print(type(x1), x1)
+print(sorted(t2, reverse = True), sorted(l2))
+```
+
+> 실행 결과
+```
+4 3 3 4 3 3
+1 (1, 3) 3 1 ko m
+10 20 6 10
+(1, 2, 3, 1, 3, 0)
+<class 'list'> [1, 2, 3, 4]
+[(1, 3), (1, 2, 3), (0,)] ['han', 'kim', 'ko']
+```
+
+## 3. Sequence Type Method
+
+#### $$\text{Sequence type(str, tuple, list, range)용 Method}$$
+<table>
+    <thead>
+        <tr>
+            <th colspan="2">s: sequence type iterable, x: 임의 객체, m. n: 정수</th>
+        </tr>
+        <tr>
+            <th>built-in Method</th>
+            <th>설명</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>s.index(x p, [,n])</td>
+            <td>m부터 n 직전 사이의 첫 번째 x의 인덱스 번호 반환, 없으면 ValueError</td>
+        </tr>
+        <tr>
+            <td>s.count(x)</td>
+            <td>s에 등장하는 x의 총 개수 반환, 없으면 0 반환</td>
+        </tr>
+    </tbody>
+</table>
+
+### 예제 5 : 다음 코드의 오류를 제거하고 실행 결과를 분석하라
+> Source Code
+```py
+t = (1,2,3,4,5,1,2,3)
+
+print(t.index(3))
+print(t.index(3,2))
+print(t.index(3,3))
+print(t.index(3,2,4))
+#print(t.index(3,3,5)) <- 3 ~ 4번 째 index엔 3이 없어 Error
+print(t.index(3,3,100))
+print(t.count(3))
+print(t.count(9))
+```
+> 실행 결과
+```
+2
+2
+7
+2
+7
+2
+0
+```
+
+## 4. iterator를 반환하는 주요 Built-In 함수
+> map, filter, zip, enumerate는 iterable을 처리하는 built-in 함수
+* return 타입은 iterator 타입
+  * iterable이지만 indexing이 불가하고 item들을 사용하면 소진된다. -> len 사용 불가
+  * iterable이므로 *로 unpack도 가능하며 tuple, list 등으로 변환도 가능
+
+<table>
+    <thead>
+        <tr>
+            <th>함수</th>
+            <th>기능</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan="3">map(funcion, it[, ...])</td>
+            <td>function에 iterable의 item들을 인자로 전달하여 실행</td>
+        </tr>
+        <tr>
+            <td>function의 parameter 수 만큼 iterable이 전달되어야 한다.</td>
+        </tr>
+        <tr>
+            <td>결과는 map 타입, iterable의 item수가 다르면 적은 수에 맞춰진다</td>
+        </tr>
+        <tr>
+            <td rowspan="3">
+    </tbody>
+</table>
+
+### 예제 8 : map함수 활용
+> Source Code
+```py
+f = (3.14, -5.625, 100.4, 25.8)
+m = map(round, f)
+print(type(m), m, sep = '\n')
+print(*m)
+```
+> 실행 결과
+```
+<class 'map'>
+<map object at 0x000001564D5AB8C0>
+3 -6 100 26
+```
+
+## 실습 모음
+
+### 실습[EX6] 1. 과일 이름을 입력하면 가격을 알려주는 코드를 구현하라
+> 과일은 5종류(apple, banana, mango, pineapple, orange)만 취급한다
+* 과일 종류는 tuple f에 저장되어 있고 가격은 tuple p에 저장 되어있다
+* 키보드로 과일 이름을 입력 받되 위 5개의 종류 이외 입력은 들어 오지 않는 것으로 한다.
+> Templete Code
+```py
+f = ('apple', 'banana', 'mango', 'pineapple', 'orange')
+p = (1000, 800, 2000, 5200, 400)
+
+# 코드 작성
+```
+
+> Source Code
+```py
+f = ('apple', 'banana', 'mango', 'pineapple', 'orange')
+p = (1000, 800, 2000, 5200, 400)
+
+print(p[f.index(input())])
+```
+> 실행 결과
+```
+apple
+1000
+```
+
+### 실습[EX7] 2. dict를 이용한 과일 가격을 알려주세요
+> Templete Code
+```py
+d = {'apple':1000, 'banana':800, 'mango':2000, 'pineapple':5200, 'orange':400}
+
+# 코드 작성
+```
+
+> Source Code
+```py
+d = {'apple':1000, 'banana':800, 'mango':2000, 'pineapple':5200, 'orange':400}
+
+print(d[input()])
+```
+
+> 실행 결과
+```
+apple
+1000
+```
+
+### 실습[EX9] 3. 전달 인자가 2개인 함수를 map을 이용하여 일괄 실행하기
+* pow 함수를 이용하여 두 튜플의 값들을 이용하여 ab 값들을구하여 인쇄하라
+
+> Templete Code
+```py
+v = (10, 4, 2, -10)
+e = (2,  3, 4,  2)
+
+```
+
+> Source Code
+```py
+v = (10, 4, 2, -10)
+e = (2,  3, 4,  2)
+
+print(*map(pow, v, e))
+```
+
+> 출력 결과
+```
+100 64 16 100
+```
+
+### 실습[EX10] 4. 이미지의 색상별 데이터를 묶어서 24bpp RGB 이미지 만들기
+> red, green, blue 픽셀 값이 각각의 튜플 r, g, b에 저장되어 있다
+* 이 세 개의 튜플에서 같은 인덱스의 값들을 모아 튜플로 (r[0], g[0], b[0])로 구성한다
+* 최종적으로 모아진 결과는 zip 타입이 아니라 list 타입으로 만들어져야 한다
+
+> Templete Code
+```py
+r = (52, 255, 39, 132)
+g = (19, 63, 227, 197)
+b = (0, 68, 255, 187)
+
+
+print(img)
+```
+
+> Source Code
+```py
+r = (52, 255, 39, 132)
+g = (19, 63, 227, 197)
+b = (0, 68, 255, 187)
+
+# 코드 작성
+z = zip(r, g, b)
+img = list(z)
+
+print(img)
+```
+> 실행 결과
+```
+[(52, 19, 0), (255, 63, 68), (39, 227, 255), (132, 197, 187)]
+```
+
+### 실습[EX11] 5. 과일명, 가격을 묶어서 dict로 생성하고 과일 가격 알려주기
+> 중복되지 않는 과일 이름이 튜플 f에 저장되어있고 가격은 튜플 p에 저장되어 있다.
+* 과일 이름을 key, 가격을 value로 하는 dict 타입의 tag를 생성
+* tag 인쇄
+* 과일 이름을 입력 받아 가격을 인쇄
+> Templete Code
+```py
+f = ('apple', 'orange', 'banana', 'mango')
+p = (100, 80, 120, 90)
+
+# 코드 작성
+
+print(tag)
+print(price)
+```
+
+> Source Code
+```py
+f = ('apple', 'orange', 'banana', 'mango')
+p = (100, 80, 120, 90)
+
+# 코드 작성
+tag = dict(zip(f, p))
+print(tag)
+price = tag[input()]
+print(price)
+
+```
+
+> 실행 결과
+```
+{'apple': 100, 'orange': 80, 'banana': 120, 'mango': 90}
+apple
+100
+```
