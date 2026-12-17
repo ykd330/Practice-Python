@@ -15,7 +15,7 @@
       <td rowspan="2">Immutable</td>
       <td>str</td>
       <td rowspan="3">sequence 타입</td>
-      <td rowspan="3">Item이 저장되는 순서가 정해져 있음<br>index를 상ㅇ하여 개별 item 접근 가능<br>index : 0 ~ (n-1)까지 n개 item의 개별 번호</td>
+      <td rowspan="3">Item이 저장되는 순서가 정해져 있음<br>index를 사용하여 개별 item 접근 가능<br>index : 0 ~ (n-1)까지 n개 item의 개별 번호</td>
     </tr>
     <tr>
       <td>tuple</td>
