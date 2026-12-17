@@ -15,26 +15,26 @@
   </thead>
   <tbody>
     <tr>
-      <td rowspan="2">Immutable</td>
-      <td>str</td>
-      <td rowspan="3">sequence 타입</td>
+      <td rowspan="2" align="center">Immutable</td>
+      <td align="center">str</td>
+      <td rowspan="3" align="center">sequence 타입</td>
       <td rowspan="3">Item이 저장되는 순서가 정해져 있음<br>index를 상ㅇ하여 개별 item 접근 가능<br>index : 0 ~ (n-1)까지 n개 item의 개별 번호</td>
     </tr>
     <tr>
-      <td>tuple</td>
+      <td align="center">tuple</td>
     </tr>
     <tr>
-      <td rowspan="3">Mutable</td>
-      <td>list</td>
+      <td rowspan="3" align="center">Mutable</td>
+      <td align="center">list</td>
     </tr>
     <tr>
-      <td>set</td>
-      <td>Set 타입</td>
+      <td align="center">set</td>
+      <td align="center">Set 타입</td>
       <td>순서 없음, 개별 요소 접근 불가, 동일 item 불가</td>
     </tr>
     <tr>
-      <td>dict</td>
-      <td>Mapping 타입</td>
+      <td align="center">dict</td>
+      <td align="center">Mapping 타입</td>
       <td>순서 없음, key를 사용하여 개별 요소 접근</td>
     </tr>
   </tbody>
