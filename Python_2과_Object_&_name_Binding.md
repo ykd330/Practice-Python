@@ -296,109 +296,80 @@ del float
 ```mermaid
 sequenceDiagram
     autonumber
+    actor User
+    participant Code as Source Code
+    participant Interp as Interpreter
+    participant Global as globalNamespace
+    participant Builtin as built-in
+    participant Mem as Memory
 
-    participant Source code
-    participant InterPriter
-    participant globalNamespace as globalNamespace
-    participant built-in as built-in
-    participant Memory as Memory
-    participant User 
+    rect rgb(245, 247, 250)
+        Note over Builtin, Mem: 0. 초기화
+        Builtin ->> Mem: 내장 함수(print, id, int 등) 객체 생성 및 주소 등록
+    end
 
-    built-in ->> Memory: built-in함수 저장
+    rect rgb(235, 245, 255)
+        Note over User, Mem: 1. x = id(10) 및 print(x)
+        User ->> Code: x = id(10)
+        Code ->> Interp: 대입문 실행 요청
+        Interp ->> Builtin: 'id' 조회
+        Builtin -->> Interp: id 함수 객체 주소 반환
+        Interp ->> Mem: 정수 10 객체 조회/생성 후 주소(id) 반환
+        Interp ->> Mem: id(10) 실행 -> 10의 메모리 주소 반환
+        Interp ->> Mem: 반환된 주소값 객체 생성/조회 후 주소 반환
+        Interp ->> Global: 'x'에 결과 주소 바인딩
 
-    User ->> Source code: x = id(10)
-    Source code ->> InterPriter: 변수 'x' 등록
-    InterPriter ->> globalNamespace: 변수 'x' 검색 
-    InterPriter ->> Memory: '10' 값을 가진 Object 검색, 없으면 생성
-    Memory ->> InterPriter: '10' 값을 가진 Object의 id 반환  
-    InterPriter ->> globalNamespace: 변수 'x'의 reference에 id 등록
-    
-    User ->> Source code: print(x)
-    Source code ->> InterPriter: print()
-    InterPriter ->> built-in: 'x' 검색
-    InterPriter ->> built-in: 'x' id 요청
-    built-in ->> InterPriter: 'x' id 반환
-    InterPriter ->> Memory: 'x'의 주소 접근
-    Memory ->> InterPriter: 'x' 정보 읽어옴
-    InterPriter ->> built-in: print() 검색
-    InterPriter ->> built-in: print() id 요청
-    built-in ->> InterPriter: print() id 반환
-    InterPriter ->> Memory: print()의 주소 접근
-    Memory ->> InterPriter: print() 정보 읽어옴
-    InterPriter ->> User: print() 실행, 인자는 'x'값 : 'x'값 출력
+        User ->> Code: print(x)
+        Code ->> Interp: 출력 요청
+        Interp ->> Global: 'x' 조회 -> 주소 반환
+        Interp ->> Mem: 'x'가 가리키는 값 조회
+        Interp ->> Builtin: 'print' 조회 -> 주소 반환
+        Interp ->> Mem: print() 함수 실행
+        Interp -->> User: 'x'의 값 출력
+    end
 
-    User ->> Source code: id, int = 10, 20
-    Source code ->> InterPriter: 변수 id, int 등록 및 갱신
-    InterPriter ->> globalNamespace: 변수 'id', 'int' 검색, 없으면 등록
-    InterPriter ->> Memory: Object'10', Object'20' 검색, 생성 및 id 요청
-    Memory ->> InterPriter: id 반환
-    InterPriter ->> globalNamespace: 변수 'id', 'int'에 반환된 id 등록
+    rect rgb(255, 248, 235)
+        Note over User, Mem: 2. 전역 이름 섀도잉 (id, int = 10, 20)
+        User ->> Code: id, int = 10, 20
+        Code ->> Interp: 다중 대입 요청
+        Interp ->> Mem: 정수 10, 20 객체 조회/생성 후 각 주소 반환
+        Interp ->> Global: 'id' -> 10 주소, 'int' -> 20 주소 바인딩
 
-    User ->> Source code: print(id, int)
-    Source code ->> InterPriter: print(id, int)
-    InterPriter ->> globalNamespace: 변수 'id', 'int' 검색 및 id 요청
-    globalNamespace ->> InterPriter: 변수 'id', 'int' id 반환
-    InterPriter ->> Memory: 반환된 'id', 'int'의 주소 접근
-    Memory ->> InterPriter: 'id', 'int' 정보 읽어옴
-    InterPriter ->> built-in: print() 검색
-    InterPriter ->> built-in: print() id 요청
-    built-in ->> InterPriter: print() id 반환
-    InterPriter ->> Memory: print()의 주소 접근
-    Memory ->> InterPriter: print() 정보 읽어옴
-    InterPriter ->> User: print() 실행, 인자는 'id', 'int'값 :'id', 'int'값 출력
-    
-    User ->> Source code: del id
-    Source code ->> InterPriter: del id
-    InterPriter ->> globalNamespace: 변수 'id' 검색 및 id 요청
-    globalNamespace ->> InterPriter: 변수 'id' id 반환
-    Memory ->> InterPriter: 'id' 정보 읽어옴
-    InterPriter ->> built-in: del 검색
-    InterPriter ->> built-in: del id 요청
-    built-in ->> InterPriter: del id 반환
-    InterPriter ->> Memory: del의 주소 접근
-    Memory ->> InterPriter: del 정보 읽어옴
-    InterPriter ->> globalNamespace: 변수 'id' 검색 및 삭제
+        User ->> Code: print(id, int)
+        Code ->> Interp: 출력 요청
+        Interp ->> Global: 'id', 'int' 조회 (built-in보다 먼저 탐색)
+        Global -->> Interp: 각각 10, 20의 주소 반환
+        Interp ->> Mem: 10, 20 값 조회
+        Interp ->> Builtin: 'print' 조회 및 실행
+        Interp -->> User: 10, 20 출력
+    end
 
-    User ->> Source code: del int
-    Source code ->> InterPriter: del int
-    InterPriter ->> globalNamespace: 변수 'int' 검색 및 id 요청
-    globalNamespace ->> InterPriter: 변수 'int' id 반환
-    Memory ->> InterPriter: 'int' 정보 읽어옴
-    InterPriter ->> built-in: del 검색
-    InterPriter ->> built-in: del int 요청
-    built-in ->> InterPriter: del int 반환
-    InterPriter ->> Memory: del의 주소 접근
-    Memory ->> InterPriter: del 정보 읽어옴
-    InterPriter ->> globalNamespace: 변수 'int' 검색 및 삭제
+    rect rgb(255, 240, 240)
+        Note over User, Mem: 3. del로 이름 삭제 및 print(id(10))
+        User ->> Code: del id / del int
+        Code ->> Interp: 이름 바인딩 삭제 요청
+        Interp ->> Global: 'id', 'int' 항목 제거 (내장 id/int는 유지)
 
-    User ->> Source code: print(id(10))
-    InterPriter ->> built-in: Object '10' 검색
-    InterPriter ->> Memory: Object '10'의 주소 검색 및 요청
-    Memory ->> InterPriter: Object '10'의 주소 반환
-    Source code ->> InterPriter: print() 호출
-    InterPriter ->> built-in: print() 검색
-    InterPriter ->> built-in: print() id 요청
-    built-in ->> InterPriter: print() id 반환
-    InterPriter ->> Memory: print()의 주소 접근
-    Memory ->> InterPriter: print() 정보 읽어옴
-    InterPriter ->> User: print() 실행, 인자는 Object '10'의 주소 값 : Object '10'의 주소 값 출력 
+        User ->> Code: print(id(10))
+        Code ->> Interp: 실행 요청
+        Interp ->> Global: 'id' 검색 -> 없음
+        Interp ->> Builtin: 'id' 검색 -> 내장 id() 함수 주소 반환
+        Interp ->> Mem: 10의 주소 계산 후 print()로 출력
+        Interp -->> User: 10의 메모리 주소 출력
+    end
 
-    User ->> Source code: del x
-    Source code ->> InterPriter: del x
-    InterPriter ->> globalNamespace: 변수 'x' 검색 및 id 요청
-    globalNamespace ->> InterPriter: 변수 'x' id 반환
-    Memory ->> InterPriter: 'x' 정보 읽어옴
-    built-in ->> InterPriter: del id 반환
-    InterPriter ->> Memory: del의 주소 접근
-    Memory ->> InterPriter: del 정보 읽어옴
-    InterPriter ->> globalNamespace: del 실행 : 변수 'x' 검색 및 삭제
+    rect rgb(240, 248, 245)
+        Note over User, Mem: 4. del x 후 print(x) -> NameError
+        User ->> Code: del x
+        Code ->> Interp: 'x' 바인딩 삭제 요청
+        Interp ->> Global: 'x' 항목 제거
 
-    User ->> Source code: print(x)
-    Source code ->> InterPriter: print(x)
-    InterPriter ->> globalNamespace: 변수 'x' 검색 및 id 요청
-    globalNamespace ->> InterPriter: 변수 'x' 없음
-    InterPriter ->> built-in: 변수 'x' 검색 및 id 요청
-    InterPriter ->> built-in: 변수 'x' 없음
-    InterPriter ->> User: Error 출력
+        User ->> Code: print(x)
+        Code ->> Interp: 'x' 조회 요청
+        Interp ->> Global: 'x' 없음
+        Interp ->> Builtin: 'x' 없음
+        Interp -->> User: NameError: name 'x' is not defined 출력
+    end
+
 ```
 </details>
