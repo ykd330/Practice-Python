@@ -2,15 +2,16 @@
 
 ## 1. 필수 iterable 타입의 종류
 > Iterable은 자료를 집합으로 관리하며 container, range, iterator가 있다.
-
-$$\text{Container Table}$$
  
 <table> 
   <thead>
-    <th>수정 가능성</th>
-    <th>타입</th>
-    <th>분류</th>
-    <th>설명</th>
+    <th colspan="4" col="" style="background-color: #c6c9c9; color: #000000;">$$\text{Container Table}$$</th>
+    <tr>
+      <th>수정 가능성</th>
+      <th>타입</th>
+      <th>분류</th>
+      <th>설명</th>
+    </tr>
   </thead>
   <tbody>
     <tr>
