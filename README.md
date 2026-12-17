@@ -26,8 +26,13 @@
             <td></td>
         </tr>
         <tr>
+            <td><a href="https://github.com/ykd330/Practice-Python/blob/main/Python_5%EA%B3%BC_%EC%A3%BC%EC%9A%94_Built-in_%ED%95%A8%EC%88%98.md" target="_blank" rel="noopener"><strong>4과 Container의 구조 및 연산</strong></a></td>
+            <td></td>
+        </tr>
+        <tr>
             <td><a href="" target="_blank" rel="noopener noreferrer"><strong>자습 코드 모음</strong></a></td>
             <td align="center">Python 자습 코드 모음</td>
         </tr>
     </tbody>
 </table>
+
