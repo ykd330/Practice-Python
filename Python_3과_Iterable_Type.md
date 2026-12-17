@@ -3,6 +3,8 @@
 ## 1. 필수 iterable 타입의 종류
 > Iterable은 자료를 집합으로 관리하며 container, range, iterator가 있다.
 
+$$\text{Container Table}$$
+ 
 <table> 
   <thead>
     <th>수정 가능성</th>
@@ -15,7 +17,7 @@
       <td rowspan="2">Immutable</td>
       <td>str</td>
       <td rowspan="3">sequence 타입</td>
-      <td rowspan="3">Item이 저장되는 순서가 정해져 있음<br>index를 사용하여 개별 item 접근 가능<br>index : 0 ~ (n-1)까지 n개 item의 개별 번호</td>
+      <td rowspan="3">Item이 저장되는 순서가 정해져 있음<br>index를 상ㅇ하여 개별 item 접근 가능<br>index : 0 ~ (n-1)까지 n개 item의 개별 번호</td>
     </tr>
     <tr>
       <td>tuple</td>
@@ -382,6 +384,41 @@ print(d[n >= 0])
 HIGH
 ```
 
+## 12. range 함수
+
+### 예제 18 : range 함수
+> range 함수 -> iterable(immutable sequence) 생성
+
+<table>
+  <thead>
+    <tr>
+      <th>함수</th>
+      <th>예</th>
+      <th>기능</th>
+    <tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>range(stop)</td>
+      <td>range(10)</td>
+      <td>0 ~ 9 까지의 연속된 값이 생성</td>
+    </tr>
+    <tr>
+      <td>range(start, stop)</td>
+      <td>range(5, 10)</td>
+      <td>5 ~ 9 까지의 연속된 값이 생성</td>
+    </tr>
+    <tr>
+      <td rowspan="2">range(start, stop, step)</td>
+      <td>range(0, 10, 2)</td>
+      <td>0 ~ 9 사이의 2씩 증가한 값 생성</td>
+    </tr>
+    <tr>
+      <td>range(10, 1,-2)</td>
+      <td>10 ~ 2 사이의 2씩 감소한 값 생성</td>
+    </tr>
+  </tbody>
+</table>
 
 ---
 
