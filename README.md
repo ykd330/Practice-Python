@@ -23,8 +23,9 @@
         </tr>
         <tr>
             <td><a href="https://github.com/ykd330/Practice-Python/blob/main/Python_4%EA%B3%BC_Container%EC%9D%98_%EA%B5%AC%EC%A1%B0_%EB%B0%8F_%EC%97%B0%EC%82%B0.md" target="_blank" rel="noopener"><strong>4과 Container의 구조 및 연산</strong></a></td>
-            <td></td>
+            <td>각각의 Container들이 가능한 연산</td>
         </tr>
+        
         <tr>
             <td><a href="https://github.com/ykd330/Practice-Python/blob/main/Python_5%EA%B3%BC_%EC%A3%BC%EC%9A%94_Built-in_%ED%95%A8%EC%88%98.md" target="_blank" rel="noopener"><strong>5과. 주요 Built-in 함수</strong></a></td>
             <td></td>
