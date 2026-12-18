@@ -520,7 +520,7 @@ print(tag)
 {1: 'apple', 2: 'orange', 3: 'banana', 4: 'mango'}
 ```
 
-### 실습 [EX17] 7 : 입력된 정수 중 최대 값의 값과 위치 번호를 인쇄하라
+### 실습 [EX17] 7. 입력된 정수 중 최대 값의 값과 위치 번호를 인쇄하라
 * n개의 값 중 최대 값을 찾고 그 값이 몇 번째 수이닞 구하여 출력하라
   * (예) 3, 29, 38, 12, 57, 74, 40, 8,5, 61
   * (주의) container의 인덱스는 0부터 시작하고 인쇄할 위치 번호는 몇 번째인지를 의미한다
@@ -535,7 +535,6 @@ x = map(int, input().split())
 print(max_val)
 print(max_pos)
 ```
-
 > Source Code
 ```py
 x = map(int, input().split())
@@ -552,4 +551,43 @@ print(max_pos)
 1 0 3 82 13 4 2 5 1 # input data
 82 # max
 4 # index + 1
+```
+
+### 실습[EX18] 8. 공백으로 분리된 n개의 정수를 리스트에 저장 후 최대 값을 구하라
+* (hint) list 요소 중 최대 값을 max()로 찾고 그 값을 list에 추가(append Method)
+
+> Template 없음
+
+> Source Code
+```py
+x = list(map(int, input().split()))
+print(max(x))
+x.append(max(x))
+print(x)
+```
+
+> 실행 결과
+```
+1 0 3 82 13 4 2 5 1
+82
+[1, 0, 3, 82, 13, 4, 2, 5, 1, 82]
+```
+
+### 실습[EX19] 9. N명 이름을 입력받아 중복을 제거하고 인원 수를 인쇄하라
+* 어떤 container를 사용하든지 상관없으나 중복된 이름은 제거 되어야 한다.
+  * 입력되는 이름의 개수는 정해지지 않으며 공백으로 분리되어 입력된다.
+  * input().split()의 결과는 그 자체가 문자열을 저장한 list 타입이다.
+
+> Source Code
+```py
+print(len(set(input().split())))
+```
+* input().split()으로 데이터를 입력 받은 후 공백을 기준으로 나눈 문자열을 저장한 list 생성 
+* list를 set으로 변환 -> set의 특징으로 인해 **중복 데이터가 제거**된다.
+* len으로 set의 slot 수를 구한다
+* print로 이 수를 출력한다. (len함수는 개수를 출력하므로 index와 다르게 +1 할 필요 없다)
+
+```
+kang kang lee kim song lee
+4
 ```
