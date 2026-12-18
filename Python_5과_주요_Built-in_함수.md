@@ -234,8 +234,33 @@ print(t.count(9))
             <td>결과는 map 타입, iterable의 item수가 다르면 적은 수에 맞춰진다</td>
         </tr>
         <tr>
-            <td rowspan="3">
-    </tbody>
+            <td rowspan="3">filter(function, it)</td>
+            <td>function에 iterable의 item들을 인자로 전달하여 실행</td>
+        </tr>
+        <tr>
+            <td>결과가 True인 item 목록을 filter 타입으로 반환한다</td>
+        </tr>
+        <tr>
+            <td>function에 None 전달 시 item 자체가 True인 것만을 모은다
+        </tr>
+        <tr>
+            <td rowspan="3">zip(*it[, strict])</td>
+            <td>각 iterable의 동일 인덱스의 item들을 튜플 쌍으로 반환</td>
+        </tr>
+        <tr>
+            <td>각 결과는 zip타입이며 iterable들의 길이는 달라도 무방하다</td> 
+        </tr>
+        <tr>
+            <td>strict(default는 False)를 True로 하면 개수가 다르면 ValueError</td>
+        </tr>
+        <tr>
+            <td rowspan="2">enumerate(it, [, start = 0])</td>
+            <td>start는 시작 번호(생략 시 0)이며 결과는 enumerate 타입</td>
+        </tr>
+        <tr>
+            <td>item들의 번호를 부여하여 (idx, value)의 튜플 쌍을 생성</td>
+        </tr>
+    </tbody>  
 </table>
 
 ### 예제 8 : map함수 활용
@@ -253,13 +278,35 @@ print(*m)
 3 -6 100 26
 ```
 
+### 예제 12 : enumerate 함수 활용
+> enumerate 함수는 iterable item에 순서 번호를 부여한다.
+
+> Source Code
+```py
+t = ('kim', 'lee', 'park')
+x1 = zip(range(len(t)), t) # <- range(len(t)) => 0부터 t의 slot의 개수 - 1 까지인 range type sequence 생성
+
+x2 = enumerate(t) # <- t의 각 item을 0으로 시작하는 수와 묶어 튜플로 만들어줌 
+x3 = enumerate(t, 10) # 시작 수가 10
+
+print(*x1)
+print(*x2)
+print(*x3)
+```
+> 실행 결과
+```
+(0, 'kim') (1, 'lee') (2, 'park')
+(0, 'kim') (1, 'lee') (2, 'park')
+(10, 'kim') (11, 'lee') (12, 'park')
+```
+
 ## 실습 모음
 
 ### 실습[EX6] 1. 과일 이름을 입력하면 가격을 알려주는 코드를 구현하라
 > 과일은 5종류(apple, banana, mango, pineapple, orange)만 취급한다
 * 과일 종류는 tuple f에 저장되어 있고 가격은 tuple p에 저장 되어있다
 * 키보드로 과일 이름을 입력 받되 위 5개의 종류 이외 입력은 들어 오지 않는 것으로 한다.
-> Templete Code
+> Template Code
 ```py
 f = ('apple', 'banana', 'mango', 'pineapple', 'orange')
 p = (1000, 800, 2000, 5200, 400)
@@ -281,7 +328,7 @@ apple
 ```
 
 ### 실습[EX7] 2. dict를 이용한 과일 가격을 알려주세요
-> Templete Code
+> Template Code
 ```py
 d = {'apple':1000, 'banana':800, 'mango':2000, 'pineapple':5200, 'orange':400}
 
@@ -304,7 +351,7 @@ apple
 ### 실습[EX9] 3. 전달 인자가 2개인 함수를 map을 이용하여 일괄 실행하기
 * pow 함수를 이용하여 두 튜플의 값들을 이용하여 ab 값들을구하여 인쇄하라
 
-> Templete Code
+> Template Code
 ```py
 v = (10, 4, 2, -10)
 e = (2,  3, 4,  2)
@@ -329,7 +376,7 @@ print(*map(pow, v, e))
 * 이 세 개의 튜플에서 같은 인덱스의 값들을 모아 튜플로 (r[0], g[0], b[0])로 구성한다
 * 최종적으로 모아진 결과는 zip 타입이 아니라 list 타입으로 만들어져야 한다
 
-> Templete Code
+> Template Code
 ```py
 r = (52, 255, 39, 132)
 g = (19, 63, 227, 197)
@@ -361,7 +408,7 @@ print(img)
 * 과일 이름을 key, 가격을 value로 하는 dict 타입의 tag를 생성
 * tag 인쇄
 * 과일 이름을 입력 받아 가격을 인쇄
-> Templete Code
+> Template Code
 ```py
 f = ('apple', 'orange', 'banana', 'mango')
 p = (100, 80, 120, 90)
@@ -390,4 +437,30 @@ print(price)
 {'apple': 100, 'orange': 80, 'banana': 120, 'mango': 90}
 apple
 100
+```
+
+### 실습[EX13] 6. 과일 품목별 일련번호 부여하기 dict로 생성하기
+> 튜플 f에 있는 과일들을 value로 하고 1번부터 key를 부여하는 dict를 설계하라
+
+> Template Cote
+```py 
+f = ('apple', 'orange', 'banana', 'mango')
+
+
+print(tag)
+```
+
+> Source Code
+```py
+f = ('apple', 'orange', 'banana', 'mango')
+
+tag = dict(enumerate(f, 1)) # 방법 1
+tag = dict(zip(range(1, len(f) + 1), f)) # 방법 2
+
+print(tag)
+```
+
+> 실행 결과
+```py
+{1: 'apple', 2: 'orange', 3: 'banana', 4: 'mango'}
 ```
