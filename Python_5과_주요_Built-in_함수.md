@@ -300,10 +300,66 @@ print(*x3)
 (10, 'kim') (11, 'lee') (12, 'park')
 ```
 
+## 5. 개수가 지정되지 않은 정수들의 합
+
+### 예제 14 : 공백으로 분리된 정수 n개를 입력 받아 합을 인쇄하는 코드 분석
+* map은 주어진 iterable의 모든 item에 대하여 일괄 작업하므로 개수는 무관하다.
+* int함수는 'sum'함수가 실행될 때 호출된다.
+  * 그 이전에는 map의 실행 규칙으로써 map타입으로 저장되어 있다.
+
+```py
+print(sum(map(int, input().split())))
+```
+
+```
+1 3 2 5 3 6 7 2
+29
+```
+
+### 예제 15 : 다음 코드의 결과를 예측하라
+> Source Code
+```py
+t = map(int, input().split())
+print(sum(t))
+print(sum(t))
+```
+> 실행 결과
+```
+1 0 32 441 2
+476
+0 # -> iterator 타입은 item을 사용하면 소모된다. 따라서 두 번째 sum(t)가 호출될 때 t에는 값이 없다.
+```
+
+## 6. Iterator의 개념
+> Iterator는 값을 생성해주는 장치의 개념
+* Iterator는 item을 생성하는 규칙을 가지고 있는 장치
+  * 미리 item들을 생성하지 않고 요청이 있을 때 item으 ㄹ규칙에 의하여  생성
+* Iterator는 아래의 경우 item을 꺼내어 전달
+  * next(iterator) ㅎ마수 실행 : 전달된 iterator에서 순차적으로 item을 꺼내어 리턴
+  * unpack, container로 변화, 함수에 전달 등 : 남은 item 모두를 꺼내어 전달
+* iterator의 속성 
+  * item을 next 등에 의하여 요구할 때 꺼내어 주고 item은 소진
+  * [] 연산을 사용하지 못한다. -> **Slicing 불가능**
+  * Iterator는 iterable의 한 종류
+
+### 예제 16 : 다음 코드의 실행 결과를 예측하라
+```py
+x = map(int, [3.14, -5.25, -128]) # list 정수화
+y = map(abs, x) # 정수화된 3, -5, -128를 (3*(-5))/(-128)하는 규칙
+
+print('[1]', *x) # map 타입인 x의 item을 사용
+print('[2]', *y) # x의 item이 없으므로 y는 빈 리스트 ( [] )
+```
+
+```
+[1] 3 -5 -128
+[2]
+```
+
 ## 실습 모음
 
 ### 실습[EX6] 1. 과일 이름을 입력하면 가격을 알려주는 코드를 구현하라
-> 과일은 5종류(apple, banana, mango, pineapple, orange)만 취급한다
+* 과일은 5종류(apple, banana, mango, pineapple, orange)만 취급한다
 * 과일 종류는 tuple f에 저장되어 있고 가격은 tuple p에 저장 되어있다
 * 키보드로 과일 이름을 입력 받되 위 5개의 종류 이외 입력은 들어 오지 않는 것으로 한다.
 > Template Code
@@ -372,7 +428,7 @@ print(*map(pow, v, e))
 ```
 
 ### 실습[EX10] 4. 이미지의 색상별 데이터를 묶어서 24bpp RGB 이미지 만들기
-> red, green, blue 픽셀 값이 각각의 튜플 r, g, b에 저장되어 있다
+* red, green, blue 픽셀 값이 각각의 튜플 r, g, b에 저장되어 있다
 * 이 세 개의 튜플에서 같은 인덱스의 값들을 모아 튜플로 (r[0], g[0], b[0])로 구성한다
 * 최종적으로 모아진 결과는 zip 타입이 아니라 list 타입으로 만들어져야 한다
 
@@ -404,7 +460,7 @@ print(img)
 ```
 
 ### 실습[EX11] 5. 과일명, 가격을 묶어서 dict로 생성하고 과일 가격 알려주기
-> 중복되지 않는 과일 이름이 튜플 f에 저장되어있고 가격은 튜플 p에 저장되어 있다.
+* 중복되지 않는 과일 이름이 튜플 f에 저장되어있고 가격은 튜플 p에 저장되어 있다.
 * 과일 이름을 key, 가격을 value로 하는 dict 타입의 tag를 생성
 * tag 인쇄
 * 과일 이름을 입력 받아 가격을 인쇄
@@ -440,12 +496,11 @@ apple
 ```
 
 ### 실습[EX13] 6. 과일 품목별 일련번호 부여하기 dict로 생성하기
-> 튜플 f에 있는 과일들을 value로 하고 1번부터 key를 부여하는 dict를 설계하라
+* 튜플 f에 있는 과일들을 value로 하고 1번부터 key를 부여하는 dict를 설계하라
 
 > Template Cote
 ```py 
 f = ('apple', 'orange', 'banana', 'mango')
-
 
 print(tag)
 ```
@@ -463,4 +518,38 @@ print(tag)
 > 실행 결과
 ```py
 {1: 'apple', 2: 'orange', 3: 'banana', 4: 'mango'}
+```
+
+### 실습 [EX17] 7 : 입력된 정수 중 최대 값의 값과 위치 번호를 인쇄하라
+* n개의 값 중 최대 값을 찾고 그 값이 몇 번째 수이닞 구하여 출력하라
+  * (예) 3, 29, 38, 12, 57, 74, 40, 8,5, 61
+  * (주의) container의 인덱스는 0부터 시작하고 인쇄할 위치 번호는 몇 번째인지를 의미한다
+  * 첫째 줄에 최대 값을 출력하고, 둘째 줄에 최대 값이 몇 번째 수인지를 출력
+
+> Template Code
+```py 
+x = map(int, input().split())
+
+# 코드 작성
+
+print(max_val)
+print(max_pos)
+```
+
+> Source Code
+```py
+x = map(int, input().split())
+
+# 코드 작성
+l = list(x) # <- iterator map 타입인 x를 list함수로 꺼내어 l에 저장 - container list이므로 max, index등 함수 사용 가능
+max_val = max(l)
+max_pos = l.index(max_val) + 1
+print(max_val)
+print(max_pos)
+```
+> 실행 결과
+```
+1 0 3 82 13 4 2 5 1 # input data
+82 # max
+4 # index + 1
 ```
