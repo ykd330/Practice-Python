@@ -1,5 +1,39 @@
 # 3과 Iterable Type
 
+## 목차
+- [3과 Iterable Type](#3과-iterable-type)
+  - [1. 필수 iterable 타입의 종류](#1-필수-iterable-타입의-종류)
+  - [2. container 생성](#2-container-생성)
+    - [예제 1 : 다음 예제를 통하여 Container의 생성을 이해하라](#예제-1--다음-예제를-통하여-container의-생성을-이해하라)
+  - [3. Container의 접근](#3-container의-접근)
+  - [4. Mutable Container의 Item 수정](#4-mutable-container의-item-수정)
+    - [예제 3 : 다음 코드에서 오류 코드를 제거하고 오류 원인을 분석하라](#예제-3--다음-코드에서-오류-코드를-제거하고-오류-원인을-분석하라)
+  - [Mutable Container의 Item 추가](#mutable-container의-item-추가)
+    - [예제 4 : 다음 코드를 실행하고 결과를 분석하라](#예제-4--다음-코드를-실행하고-결과를-분석하라)
+  - [6. 다중 Container 생성과 Item 접근](#6-다중-container-생성과-item-접근)
+    - [예제 6 : tuple, list의 다중 container 구조](#예제-6--tuple-list의-다중-container-구조)
+  - [7. Tuple Pack과 Iterable Unpack](#7-tuple-pack과-iterable-unpack)
+    - [예제 7 : 다음 코드를 실행한 후 pack, unpack 개념을 이해하라](#예제-7--다음-코드를-실행한-후-pack-unpack-개념을-이해하라)
+    - [예제 9 : iterable 타입은 모두 unpack이 가능하다](#예제-9--iterable-타입은-모두-unpack이-가능하다)
+    - [예제 10 dict의 경우 key와 valus가 튜블 쌍으로 구성되어 있는 구조](#예제-10-dict의-경우-key와-valus가-튜블-쌍으로-구성되어-있는-구조)
+  - [8. 부분 Unpack 옵션 : \*](#8-부분-unpack-옵션--)
+    - [예제 11 : unpack 옵션으로 사용된 \*](#예제-11--unpack-옵션으로-사용된-)
+  - [9. Container 변환 함수](#9-container-변환-함수)
+    - [예제 13 : str, tuple, list, set, dict](#예제-13--str-tuple-list-set-dict)
+  - [10. dict 변환 함수 이해](#10-dict-변환-함수-이해)
+    - [예제 15 : dict 변환 함수](#예제-15--dict-변환-함수)
+  - [11. Lookup Table 활용](#11-lookup-table-활용)
+    - [예제 16 : 0 or 양수이면 HIGH, 음수이면 LOW를 인쇄하는 코드 분석](#예제-16--0-or-양수이면-high-음수이면-low를-인쇄하는-코드-분석)
+  - [12. range 함수](#12-range-함수)
+    - [예제 18 : range 함수](#예제-18--range-함수)
+    - [19 : range 함수의 속성](#19--range-함수의-속성)
+  - [실습\[EX5\] 1 : 야구장 입장표 대기줄](#실습ex5-1--야구장-입장표-대기줄)
+  - [실습\[EX8\] 2 : pack, unpack으로 swap 기능 구현](#실습ex8-2--pack-unpack으로-swap-기능-구현)
+  - [실습\[EX12\] 3 : 여러 이름 받아서 처음과 마지막 이름만 인쇄하라](#실습ex12-3--여러-이름-받아서-처음과-마지막-이름만-인쇄하라)
+  - [실습\[EX14\] 4 : tuple insert](#실습ex14-4--tuple-insert)
+  - [실습\[EX17\] 5 : LookUp Table](#실습ex17-5--lookup-table)
+
+
 ## 1. 필수 iterable 타입의 종류
 > Iterable은 자료를 집합으로 관리하며 container, range, iterator가 있다.
  
