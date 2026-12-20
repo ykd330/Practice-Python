@@ -35,7 +35,7 @@
         </tr>
         <tr>
              <td><a href="https://github.com/ykd330/Practice-Python/blob/main/Python_7%EA%B3%BC_Lambda_Expression.md" target="_blank" rel="noopener noreferrer"><strong>7과. Lambda Expression</strong></a></td>
-            <td align="center">Lambda 함수의 정의와 활용</td>
+            <td>Lambda 함수의 정의와 활용</td>
         </tr>
         <tr>
             <td><a href="" target="_blank" rel="noopener noreferrer"><strong>자습 코드 모음</strong></a></td>
