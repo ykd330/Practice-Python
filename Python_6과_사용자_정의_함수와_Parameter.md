@@ -1,4 +1,4 @@
-# 6과 사용자 정의 함수와 Parameter
+# 6과. 사용자 정의 함수와 Parameter
 
 ## 목차
 - [6과 사용자 정의 함수와 Parameter](#6과-사용자-정의-함수와-parameter)
