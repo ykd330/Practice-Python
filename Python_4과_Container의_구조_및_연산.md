@@ -1,5 +1,36 @@
 # 4과. Container의 구조 및 연산
 
+## 목차
+- [4과. Container의 구조 및 연산](#4과-container의-구조-및-연산)
+  - [1. Container의 구조](#1-container의-구조)
+    - [Container의 slot 구조 이해](#container의-slot-구조-이해)
+    - [예제 1 : 다음 예제의 인쇄 결과를 분석하고 container의 slot을 이해하라](#예제-1--다음-예제의-인쇄-결과를-분석하고-container의-slot을-이해하라)
+    - [str Container의 구조](#str-container의-구조)
+    - [예제 2 : str의 구조](#예제-2--str의-구조)
+  - [2. 다중 Container의 구조](#2-다중-container의-구조)
+    - [예제 3 : 다중 Container의 구조 이해](#예제-3--다중-container의-구조-이해)
+  - [3. Mutable Container의 아이템](#3-mutable-container의-아이템)
+    - [예제 4 : Mutable Container(list, dict)의 slot 변경](#예제-4--mutable-containerlist-dict의-slot-변경)
+    - [예제 5 : Mutable Container(list, set, dict)의 slot 추가](#예제-5--mutable-containerlist-set-dict의-slot-추가)
+  - [4. Container의 Multiple Binding](#4-container의-multiple-binding)
+    - [예제 6 : 동일한 item들을 갖는 container를 여러 name에 대입한 경우](#예제-6--동일한-item들을-갖는-container를-여러-name에-대입한-경우)
+  - [5. Sequence 타입의 {"\*", "+"} 연산](#5-sequence-타입의---연산)
+    - [예제 7 : 다음 코드의 결과를 확인하고 생성된 container의 구조를 이해하라](#예제-7--다음-코드의-결과를-확인하고-생성된-container의-구조를-이해하라)
+    - [다중 Container의 +, \* 연산](#다중-container의---연산)
+    - [예제 8 : 다음 코드의 연산 결과 새로 생성되는 container의 구조를 이해하라](#예제-8--다음-코드의-연산-결과-새로-생성되는-container의-구조를-이해하라)
+  - [6. 다중 Container의 \* 연산에 의한 다중 참조](#6-다중-container의--연산에-의한-다중-참조)
+    - [예제 9 : 0으로 초기화한 다차원 list를 생성하는 다음 코드의 문제점은?](#예제-9--0으로-초기화한-다차원-list를-생성하는-다음-코드의-문제점은)
+  - [7. Sequence 타입의 Slicing 연산](#7-sequence-타입의-slicing-연산)
+    - [예제 10 : 다음 예제의 결과를 분석하고 sicing 연산을 이해하라](#예제-10--다음-예제의-결과를-분석하고-sicing-연산을-이해하라)
+  - [8. Mutable Sequence 타입 연산 및 Method](#8-mutable-sequence-타입-연산-및-method)
+    - [예제 11 : list 연산 및 Method 이해](#예제-11--list-연산-및-method-이해)
+  - [9. list copy Method와 copy 모듈의 copy 함수](#9-list-copy-method와-copy-모듈의-copy-함수)
+    - [예제 12 : 이중 list를 다양한 방법으로 copy한 다음 코드의 결과를 분석하라](#예제-12--이중-list를-다양한-방법으로-copy한-다음-코드의-결과를-분석하라)
+  - [10. Iterable의 item 존재 여부 판단 연산](#10-iterable의-item-존재-여부-판단-연산)
+    - [예제 13 : 다음 코드의 동작을 예측하고 in, not in 연산을 이해하라](#예제-13--다음-코드의-동작을-예측하고-in-not-in-연산을-이해하라)
+
+
+
 ## 1. Container의 구조 
 
 ### Container의 slot 구조 이해
