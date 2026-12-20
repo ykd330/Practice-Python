@@ -10,8 +10,8 @@
     </thead>
     <tbody>
         <tr>
-            <td><a href="" target="_blank" rel="noopener noreferrer"><strong>1과. 기본 상수, 변수, 연산자와 입출력</strong></a></td>
-            <td></td>
+            <td><a href="https://github.com/ykd330/Practice-Python/blob/main/Python_1%EA%B3%BC_%EA%B8%B0%EB%B3%B8_%EC%83%81%EC%88%98%2C%EB%B3%80%EC%88%98%2C%EC%97%B0%EC%82%B0%EC%9E%90%EC%99%80_%EC%9E%85%EC%B6%9C%EB%A0%A5.md" target="_blank" rel="noopener noreferrer"><strong>1과. 기본 상수, 변수, 연산자와 입출력</strong></a></td>
+            <td>파이썬의 기초 | print, input 등</td>
         </tr>
         <tr>
             <td><a href="https://github.com/ykd330/Practice-Python/blob/main/Python_2%EA%B3%BC_Object_%26_name_Binding.md" target="_blank" rel="noopener noreferrer"><strong>2과. Object & Name Binding</strong></a></td>
