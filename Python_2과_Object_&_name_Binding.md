@@ -22,6 +22,14 @@ print(y, type(y))
 
 print(10, type(10))
 ```
+> 코드 분석
+* print : int와 int의 type을 출력
+* x에 정수 10 대입
+* print : x의 값과 x의 type을 출력
+* y에 문자열 '20'을 정수화 해서 대입
+* print : y의 값과 t의 type을 출력
+* print : 정수 10과 10의 type을 출력
+
 > 실행 결과
 ```run
 <class 'int'> <class 'type'> # <- print(int, type(int)) : int는 <class int>로 정의 되고 <class : type>에 포함
@@ -53,6 +61,12 @@ print(isinstance(int, type))
 a = 3
 print(a is 3, a is not 3)
 ```
+
+> 코드 흐름 해설
+* `print`로 결과를 출력합니다.
+* `x`에 우변 연산 결과(또는 객체 참조)를 바인딩합니다.
+* `y`에 우변 연산 결과(또는 객체 참조)를 바인딩합니다.
+
 > 실행 결과
 ```run
 ['__abs__', ... 'to_bytes']
@@ -87,6 +101,11 @@ x = str("Hello")
 print(x.upper())
 print("Hello".upper()) 
 ```
+
+> 코드 흐름 해설
+* `print`로 결과를 출력합니다.
+* `x`에 우변 연산 결과(또는 객체 참조)를 바인딩합니다.
+
 > 실행 결과
 
 ```run
@@ -165,6 +184,12 @@ print(id(b))
 
 print(globals()) # <- Global namespace의 name, reference를 {name : reference} 형태로 반환
 ```
+
+> 코드 흐름 해설
+* `a`에 우변 연산 결과(또는 객체 참조)를 바인딩합니다.
+* `print`로 결과를 출력합니다.
+* `b`에 우변 연산 결과(또는 객체 참조)를 바인딩합니다.
+
 > 실행 결과
 ```
 140719445874224 # <-reference값 = '10'의 instance id값
@@ -225,6 +250,13 @@ print(id(a), a)
 a *= b + 2  
 print(id(a), a)
 ```
+
+> 코드 흐름 해설
+* `a`에 우변 연산 결과(또는 객체 참조)를 바인딩합니다.
+* `b`에 우변 연산 결과(또는 객체 참조)를 바인딩합니다.
+* `print`로 결과를 출력합니다.
+* `a *`에 우변 연산 결과(또는 객체 참조)를 바인딩합니다.
+
 > 실행 결과
 ```bash
 
@@ -260,8 +292,8 @@ print(keyword.kwlist)
 |Keywords|
 |:-:|
 |$\text{False   await   else    import  assert  if  pass}$|
-|$\text{None    break   except  in  async   not raise}|
-|$\text{True    class   finally lambda  del   or  try}|
+|$\text{None    break   except  in  async   not raise}$|
+|$\text{True    class   finally lambda  del   or  try}$|
 
 
 ## 6. Namespace에서 Name 제거
