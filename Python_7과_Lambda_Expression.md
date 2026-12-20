@@ -128,7 +128,6 @@ print( min(t, key = comp3), max(t, key = comp3) )
 > 핵심 내용
 * min, max 함수는 key parameter로 비교 대상을 지정할 수 있다
   * key 대상은 함수, lambda 등 return 
-  * 
 
 > 실행 결과
 ```
