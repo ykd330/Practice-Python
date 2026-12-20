@@ -32,6 +32,13 @@ func3()
 func4()
 ```
 
+> 코드 흐름 해설
+* `func1` 함수를 정의합니다.
+* `func2` 함수를 정의합니다.
+* `print`로 결과를 출력합니다.
+* `func3` 함수를 정의합니다.
+* `func4` 함수를 정의합니다.
+
 > 실행 결과
 ```
 func1
@@ -98,6 +105,12 @@ func2('kim', 'lew')
 func2([1,2,3], [4,5,6])
 func2('kim', 10) <- Error : 함수는 호출된다. | c = a + b에서 str과 int의 + 연산에서 Error가 발생한다.
 ```
+
+> 코드 흐름 해설
+* `func1` 함수를 정의합니다.
+* `print`로 결과를 출력합니다.
+* `func2` 함수를 정의합니다.
+* `c`에 우변 연산 결과(또는 객체 참조)를 바인딩합니다.
 
 > 실행 결과
 ```
@@ -395,6 +408,12 @@ pp.pprint(globals())
 print(func(10, 20))
 ```
 
+> 코드 흐름 해설
+* `func` 함수를 정의합니다.
+* `print`로 결과를 출력합니다.
+* 계산 결과를 호출 측으로 반환하고 함수를 종료합니다.
+* `x`에 우변 연산 결과(또는 객체 참조)를 바인딩합니다.
+
 > 실행 결과
 ```
 ['ArithmeticError', 'AssertionError', 'AttributeError', 'BaseException', 'BaseExceptionGroup', 'BlockingIOError', 'BrokenPipeError', 'BufferError', 'BytesWarning', 'ChildProcessError', 'ConnectionAbortedError', 'ConnectionError', 'ConnectionRefusedError', 'ConnectionResetError', 'DeprecationWarning', 'EOFError', 'Ellipsis', 'EncodingWarning', 'EnvironmentError', 'Exception', 'ExceptionGroup', 'False', 'FileExistsError', 'FileNotFoundError', 'FloatingPointError', 'FutureWarning', 'GeneratorExit', 'IOError', 'ImportCycleError', 'ImportError', 'ImportWarning', 'IndentationError', 'IndexError', 'InterruptedError', 'IsADirectoryError', 'KeyError', 'KeyboardInterrupt', 'LookupError', 'MemoryError', 'ModuleNotFoundError', 'NameError', 'None', 'NotADirectoryError', 'NotImplemented', 'NotImplementedError', 'OSError', 'OverflowError', 'PendingDeprecationWarning', 'PermissionError', 'ProcessLookupError', 'PythonFinalizationError', 'RecursionError', 'ReferenceError', 'ResourceWarning', 'RuntimeError', 'RuntimeWarning', 'StopAsyncIteration', 'StopIteration', 'SyntaxError', 'SyntaxWarning', 'SystemError', 'SystemExit', 'TabError', 'TimeoutError', 'True', 'TypeError', 'UnboundLocalError', 'UnicodeDecodeError', 'UnicodeEncodeError', 'UnicodeError', 'UnicodeTranslateError', 'UnicodeWarning', 'UserWarning', 'ValueError', 'Warning', 'WindowsError', 'ZeroDivisionError', '_IncompleteInputError', '__build_class__', '__debug__', '__doc__', '__import__', '__lazy_import__', '__loader__', '__name__', '__package__', '__spec__', 'abs', 'aiter', 'all', 'anext', 'any', 'ascii', 'bin', 'bool', 'breakpoint', 'bytearray', 'bytes', 'callable', 'chr', 'classmethod', 'compile', 'complex', 'copyright', 'credits', 'delattr', 'dict', 'dir', 'divmod', 'enumerate', 'eval', 'exec', 'exit', 'filter', 'float', 'format', 'frozendict', 'frozenset', 'getattr', 'globals', 'hasattr', 'hash', 'help', 'hex', 'id', 'input', 'int', 'isinstance', 'issubclass', 'iter', 'len', 'license', 'list', 'locals', 'map', 'max', 'memoryview', 'min', 'next', 'object', 'oct', 'open', 'ord', 'pow', 'print', 'property', 'quit', 'range', 'repr', 'reversed', 'round', 'sentinel', 'set', 'setattr', 'slice', 'sorted', 'staticmethod', 'str', 'sum', 'super', 'tuple', 'type', 'vars', 'zip']
@@ -445,6 +464,10 @@ func(a = 10, 20)       		#aK, aP <- 규정에 맞지 않음 : aK는 aP 뒤에 �
 func(20, a = 10)       		#aP, aK
 ```
 
+> 코드 흐름 해설
+* `func` 함수를 정의합니다.
+* `print`로 결과를 출력합니다.
+
 > 실행 결과
 ```
 ...
@@ -468,6 +491,10 @@ func(a = 10, b = 20, c = 30, d = 40)      #aK, aK, aK, aK
 func(a = 10, b = 20, d = 40)              #aK, aK, (aKd), aK
 func(10, 20, d = 40)                      #aP, aP, (aKd), aK
 ```
+
+> 코드 흐름 해설
+* `func` 함수를 정의합니다.
+* `print`로 결과를 출력합니다.
 
 ```
 10, 20, 300, 400
@@ -530,6 +557,10 @@ func(10, e = 50, c = 30)                	#aP, (aKd), aK, (aKd), aK
 func(e = 50, c = 30, a = 10)            	#aK, (aKd), aK, (aKd), aK
 ```
 
+> 코드 흐름 해설
+* `func` 함수를 정의합니다.
+* `print`로 결과를 출력합니다.
+
 ```
 10, 20, 30, 40, 50
 10, 200, 30, 400, 50
@@ -570,6 +601,12 @@ y = string_repeat('kim', 2)
 print(y)
 print(string_repeat('hello', 3))
 ```
+
+> 코드 흐름 해설
+* `string_repeat` 함수를 정의합니다.
+* 계산 결과를 호출 측으로 반환하고 함수를 종료합니다.
+* `y`에 우변 연산 결과(또는 객체 참조)를 바인딩합니다.
+* `print`로 결과를 출력합니다.
 
 > 실행 결과
 ```
