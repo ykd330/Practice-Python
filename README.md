@@ -38,6 +38,9 @@
             <td>Lambda 함수의 정의와 활용</td>
         </tr>
         <tr>
+            <td><a><strong>8과. Comprehensions</strong></a></td>
+        </tr>
+        <tr>
             <td><a href="https://github.com/ykd330/Practice-Python/blob/main/Python_%EC%9E%90%EC%8A%B5_%EB%AA%A8%EC%9D%8C.md" target="_blank" rel="noopener noreferrer"><strong>자습 코드 모음</strong></a></td>
             <td align="center">Python 자습 코드 모음</td>
         </tr>
