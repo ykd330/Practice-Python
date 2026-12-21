@@ -106,6 +106,9 @@ False False True True
         <tr>
             <td>any(it)</td>
             <td>
+                Iterable it의 모든 item들 중 하나라도 True면 True 아니면 False 반환<br>
+                Item들을 순서대로 탐색하면서 처음 True가 나오면 바로 True를 반환한다<br>
+                Item이 0개일 경우 False를 반환 -> True로 인식할 item이 없으므로 False
             </td>
         </tr>
     </tbody>
