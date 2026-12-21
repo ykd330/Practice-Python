@@ -134,6 +134,7 @@ False
   * target : iterable item을 순서대로 전달받아 저장
 * map의 기능을 모두 구현 가능하다
 * 편리한 기능이 많다.
+* Generator Expression은 **연산의 결과**가 생성되므로 Expresstion 자리에서 **연산할 수 없다**
 
 ### 예제 4 : 다음 코드의 결과를 예측하고 generator 식의 동작을 이해하라
 > Source Code
