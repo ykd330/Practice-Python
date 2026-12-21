@@ -17,10 +17,15 @@
   - [7. 다수의 생성식이 사용된 Generator 식](#7-다수의-생성식이-사용된-generator-식)
     - [예제 9 : 2개의 생성식을 이용한 다음 코드의 동작을 이해하라](#예제-9--2개의-생성식을-이용한-다음-코드의-동작을-이해하라)
     - [예제 10 : 2차원 튜플을 1차원 튜플로 만드는 다음 코드를 분석하라](#예제-10--2차원-튜플을-1차원-튜플로-만드는-다음-코드를-분석하라)
+  - [8. Comprehensions](#8-comprehensions)
+    - [예제 11 : 다음 Comprehension으로 설계한 container들을 분석하라](#예제-11--다음-comprehension으로-설계한-container들을-분석하라)
   - [실습 모음](#실습-모음)
     - [실습\[EX2\] 1. 입력 받은 수가 3 또는 7의 배수인지 판별하는 코드를 설계하라](#실습ex2-1-입력-받은-수가-3-또는-7의-배수인지-판별하는-코드를-설계하라)
     - [실습\[EX7\] 2. tuple에 저장된 각 item을 제곱하여 리스트로 저장하는 코드 설계](#실습ex7-2-tuple에-저장된-각-item을-제곱하여-리스트로-저장하는-코드-설계)
     - [실습\[EX8\] 3. 'a'로 시작하는 단어의 앞 글자 'a'를 '\*'로 변환하는 코드를 설계하라](#실습ex8-3-a로-시작하는-단어의-앞-글자-a를-로-변환하는-코드를-설계하라)
+    - [실습\[EX12\] 4. 최대 10개의 귤 중에서 크기가 큰 귤만 판매하고자 한다.](#실습ex12-4-최대-10개의-귤-중에서-크기가-큰-귤만-판매하고자-한다)
+    - [실습\[EX13\] 5. 위 예제\[EX12\]에서 선별된 귤의 값을 모두 2배로 하는 코드를 설계하라](#실습ex13-5-위-예제ex12에서-선별된-귤의-값을-모두-2배로-하는-코드를-설계하라)
+    - [](#)
 
 
 ## 1. 연산 우선 순위
@@ -276,6 +281,72 @@ print(min(r), max(r), sum(r))
 (11, 2, 33, 4, 5, 6, 90, 10, 11, 12)
 2 90 184
 ```
+## 8. Comprehensions
+* () 대신 [], {} 사용 -> list, set, dict comprehension -> mutable만 사용 가능
+
+<table>
+    <thead>
+        <tr>
+            <th colspan="2">Comprehensions - Mutable Sequence</th>
+        </tr>
+        <tr>
+            <th>Sequence</th>
+            <th>expression</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>List comprehension</td>
+            <td>[ expression for target in iterable if expression if ... ]</td>
+        </tr>
+        <tr>
+            <td>Set comprehension</td>
+            <td>{ expression for target in iterable if expression if ... }</td>
+        </tr>
+        <tr>
+            <td>Dict comprehension</td>
+            <td>{ key : value for target( tuple(key, value) ) in iterable if expression if ... }</td>
+        </tr>
+    </tbody>
+</table>
+
+
+### 예제 11 : 다음 Comprehension으로 설계한 container들을 분석하라
+> Source Code
+```py
+l = [x for x in range(5)]
+print(type(l), l)
+
+s = {x * x for x in [1, 2, 3, 3, 4]}
+print(type(s), s)
+
+t = (('a', 90), ('b', 80), ('c', 95))
+
+d1 = { x[0] : x[1] for x in t if x[1] > 85 }
+print(type(d1), d1)
+
+d2 = { k : v for k, v in t if v > 85 }
+print(d2)
+```
+> 코드 흐름 분석
+* l = [x for x in range(5)]: 리스트 컴프리헨션으로 0부터 4까지의 정수를 생성해 리스트 l에 저장한 뒤, 타입(<class 'list'>)과 값([0, 1, 2, 3, 4])을 출력합니다.
+
+* s = {x * x for x in [1, 2, 3, 3, 4]}: 셋 컴프리헨션으로 리스트의 각 원소를 제곱해 집합 s에 저장합니다. 중복된 3의 제곱(9)은 하나로 합쳐지며, 타입(<class 'set'>)과 값({16, 1, 4, 9} 등 순서 무관)을 출력합니다.
+
+* t = (('a', 90), ('b', 80), ('c', 95)): (키, 값) 형태의 튜플 3개를 담은 2차원 튜플 t를 정의합니다.
+
+* d1 = { x[0] : x[1] for x in t if x[1] > 85 }: 딕셔너리 컴프리헨션으로 t의 각 튜플 x를 순회하며 두 번째 요소(x[1])가 85보다 큰 항목만 골라 x[0]: x[1] 쌍으로 저장하고, 타입(<class 'dict'>)과 값({'a': 90, 'c': 95})을 출력합니다.
+
+* d2 = { k : v for k, v in t if v > 85 }: d1과 동일한 동작을 하지만, 순회 시 k, v로 **tuple unpack**을 사용해 가독성을 높인 형태입니다. 결과는 {'a': 90, 'c': 95}로 동일합니다.
+
+> 실행 결과
+```
+<class 'list'> [0, 1, 2, 3, 4]
+<class 'set'> {16, 1, 4, 9}
+<class 'dict'> {'a': 90, 'c': 95}
+{'a': 90, 'c': 95}
+```
+
 
 ## 실습 모음
 
@@ -382,3 +453,75 @@ v는 **str들을 담고 있는 list**이므로 list의 item 하나를 꺼내면 
 apple  and love a will aaa a! xxx
 *pple *nd * *aa *!
 ```
+
+### 실습[EX12] 4. 최대 10개의 귤 중에서 크기가 큰 귤만 판매하고자 한다.
+* 입력 n을 받고 다음 줄에 공백으로 분리된 n개의 정수를 받는다
+  * n은 반드시 양수이며 $1 <= n <= 10$
+
+> Template Code
+```py
+n = int(input())
+
+# 여기서 n은 이후 사용되지 않음
+# 두 번째줄의 값 들만 입력 받아서 사용하면 됨
+
+# 코드 작성
+```
+
+> Source Code
+```py
+n = int(input())
+
+l = [x for x in map(int, input().split()) if x >= 10]
+# l = [x for x in input().split() if int(x) >= 10] <- map함수 사용 x 예시
+print(len(l))
+print(*l)
+```
+> 구현 의도
+
+list인 'l'에 List Generator를 이용하여 규칙을 생성한다.<br>
+입력은 input().split()으로 받고 이를 map 함수를 이용해 모두 정수화 한다<br>
+`map(int, input().split())`을 list라고 생각하고(실제 : map type) x에 item을 하나씩 대입한다(x in map)<br>
+10 이상의 값만을 l에 저장하기 위해 if로 저장할 조건을 설정한다. (if >= 10)<br>
+print로 l의 슬롯 개수를 출력한다 (print(len( l )) -> 3 출력)<br>
+print( \*l )로 ' l '이 가진 각 아이템을 따로 출력한다(print( \*l ) -> 10 25 30 출력)
+
+> 코드 흐름 분석
+* n = int(input()): 첫 번째 줄에서 입력받을 정수의 개수를 정수로 변환해 n에 저장합니다(실제 이후 코드에서 n은 사용되지 않고 입력 소비 용도로만 쓰입니다).
+
+* l = [x for x in map(int, input().split()) if x >= 10]: 두 번째 줄 입력을 공백 기준으로 나눈 뒤 map(int, ...)로 각 토큰을 **정수로 변환**합니다. 이어서 `List comprehension`으로 10 이상(x >= 10)인 값만 필터링해 리스트 l에 저장합니다.
+
+* print(len(l)): 조건을 만족해 l에 저장된 원소의 개수를 출력합니다.
+
+* print(*l): 리스트 l을 언패킹(*)하여 10 이상인 값들을 공백으로 구분해 한 줄로 출력합니다(만족하는 값이 없으면 빈 줄이 출력됩니다).
+
+> 실행 결과
+```
+5
+8 10 25 4 30
+3
+10 25 30
+```
+
+### 실습[EX13] 5. 위 예제[EX12]에서 선별된 귤의 값을 모두 2배로 하는 코드를 설계하라
+> EX12 Code
+```py
+n = int(input())
+
+l = [x for x in map(int, input().split()) if x >= 10]
+# l = [x for x in input().split() if int(x) >= 10] <- map함수 사용 x 예시
+print(len(l))
+print(*l)
+```
+
+> Source Code
+```py
+n = int(input())
+
+l = [x * 2 for x in map(int, input().split()) if x >= 10]
+# l = [x * 2 for x in input().split() if int(x) >= 10] <- map함수 사용 x 예시
+print(len(l))
+print(*l)
+```
+
+###
