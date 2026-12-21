@@ -7,10 +7,16 @@
   - [2. 비교(Comparison) 연산자와 조건식](#2-비교comparison-연산자와-조건식)
     - [예제 1 : 비교 연산자(상등, 대소, 객체, item비교) 결과는 True 또는 False 이다](#예제-1--비교-연산자상등-대소-객체-item비교-결과는-true-또는-false-이다)
   - [3. 논리 연산자](#3-논리-연산자)
-  - [4. all 함수와 any 함ㅅ](#4-all-함수와-any-함ㅅ)
+  - [4. all 함수와 any 함수](#4-all-함수와-any-함수)
     - [예제 3 : 다음 코드의 실행 결과를 예측하라](#예제-3--다음-코드의-실행-결과를-예측하라)
+  - [5. Generator Expression](#5-generator-expression)
+    - [예제 4 : 다음 코드의 결과를 예측하고 generator 식의 동작을 이해하라](#예제-4--다음-코드의-결과를-예측하고-generator-식의-동작을-이해하라)
+  - [6. Generator 식에 filter 기능 추가](#6-generator-식에-filter-기능-추가)
+    - [예제 5 : 다음 필터 기능이 추가된 generator 식의 동작을 이해하라](#예제-5--다음-필터-기능이-추가된-generator-식의-동작을-이해하라)
+    - [예제 6 : Generator로 여러 정수 한 줄에 입력 받기](#예제-6--generator로-여러-정수-한-줄에-입력-받기)
   - [실습 모음](#실습-모음)
     - [실습\[EX2\] 1. 입력 받은 수가 3 또는 7의 배수인지 판별하는 코드를 설계하라](#실습ex2-1-입력-받은-수가-3-또는-7의-배수인지-판별하는-코드를-설계하라)
+    - [실습\[EX7\] 2. tuple에 저장된 각 item을 제곱하여 리스트로 저장하는 코드 설계](#실습ex7-2-tuple에-저장된-각-item을-제곱하여-리스트로-저장하는-코드-설계)
 
 
 ## 1. 연산 우선 순위
@@ -77,7 +83,7 @@ False False True True
 * 참, 거짓 판단 : 0, 0.0, False, None, 빈 container들( (), [], '', "" 등 )은 거짓
 
 
-## 4. all 함수와 any 함ㅅ
+## 4. all 함수와 any 함수
 * built-in 함수인 all과 any 함수는 피연산자로 iterable type을 받는다.
 
 <table>
@@ -119,6 +125,88 @@ True
 False
 ```
 
+## 5. Generator Expression
+* range보다 더 규칙이 복잡한 자료들을 뽑아내기 위한 함수
+  * Generator 식 : (expression for target in iterable)
+  * expression : 활용식 - 규칙적인 결과를 내기 위한 식
+  * target : iterable item을 순서대로 전달받아 저장
+* map의 기능을 모두 구현 가능하다
+* 편리한 기능이 많다.
+
+### 예제 4 : 다음 코드의 결과를 예측하고 generator 식의 동작을 이해하라
+> Source Code
+```py
+t = (1,-3,7,-2,8)
+
+a = (x for x in t)
+print(type(a))
+print(*a)
+print(*a) # <- a의 item은 소진되었으므로 출력 x
+
+b = (x * x for x in t)
+print(*b)
+
+c = (abs(x) for x in t)
+print(*c)
+
+d = (print(x) for x in t) # 함수의 return 값이 d에 저장
+print(*d) # <- d의 값 출력됨
+```
+
+> 실행 결과
+```
+<class 'generator'>
+1 -3 7 -2 8
+
+1 9 49 4 64
+1 3 7 2 8
+1
+-3
+7
+-2
+8
+None None None None None
+```
+
+## 6. Generator 식에 filter 기능 추가
+ * Generator 식의 filter 기능으로 조건에 맞는 item들을 추출할 수 있다.
+   * generator식 : expression for target in iterable if expression if ...
+
+
+### 예제 5 : 다음 필터 기능이 추가된 generator 식의 동작을 이해하라
+> Source Code
+```py
+t = (1,-3,7,-2,8,9)
+
+a = (x for x in t if x > 0)
+print(*a)
+
+b = (x * x for x in t if x > 0 and x % 3)
+print(*b)
+
+c = (x * x for x in t if x > 0 if x % 3)
+print(*c)
+```
+> 실행 결과
+```
+1 7 8 9
+1 49 64
+1 49 64
+```
+
+### 예제 6 : Generator로 여러 정수 한 줄에 입력 받기
+> Source Code
+```py
+x = (int(n) for n in input().split())
+print(sum(x))
+```
+
+> 실행 결과
+```
+13 5 7 10
+35
+```
+
 ## 실습 모음
 
 ### 실습[EX2] 1. 입력 받은 수가 3 또는 7의 배수인지 판별하는 코드를 설계하라
@@ -135,4 +223,50 @@ print( 'True' if (((a % 3) == 0) or ((a % 7) == 0)) else 'False' )
 ```
 6
 True
+```
+
+### 실습[EX7] 2. tuple에 저장된 각 item을 제곱하여 리스트로 저장하는 코드 설계
+* 다음 2가지 방법을 이용하여 각각 코드를 구현하라, 결과는 반드시 list여야 한다.
+
+
+$\text{Lambda와 map 이용}$
+> Template Code
+```
+t = (1, 3, 7, 2, 6, 8)
+
+l = # 코드 작성
+
+print(l)
+```
+> Source Code
+```py
+t = (1, 3, 7, 2, 6, 8)
+l = list(map(lambda x: x ** 2, t))
+print(l)
+```
+> 실행 결과
+```
+[1, 9, 49, 4, 36, 64]
+```
+
+$\text{Generator expression 이용}$
+> Template Code
+```py
+t = (1, 3, 7, 2, 6, 8)
+
+l = # 코드 작성
+
+print(l)
+```
+> Source Code
+```py
+t = (1, 3, 7, 2, 6, 8)
+
+l = list(x ** 2 for x in t) 
+
+print(l)
+```
+> 실행 결과
+```
+[1, 9, 49, 4, 36, 64]
 ```
