@@ -43,15 +43,15 @@
         </tr>
         <tr>
             <td><a href="https://github.com/ykd330/Practice-Python/blob/main/Python_9%EA%B3%BC_%EC%A0%9C%EC%96%B4%EB%AC%B8%2C%EB%B0%98%EB%B3%B5%EB%AC%B8.md" target="_blank" rel="noopener noreferrer"><strong>9과. 제어문, 반복문</strong></a></td>
-            <td>if( if ~ elif ~ else ) , for( for ~ else ), while <br> pass, break, continue,</td>
+            <td>if( if ~ elif ~ else ) , for( for ~ else ), while <br> pass, break, continue</td>
         </tr>
         <tr>
             <td><a href="https://github.com/ykd330/Practice-Python/blob/main/Python_10%EA%B3%BC_%EC%A3%BC%EC%9A%94_Container_Method.md" target="_blank" rel="noopener noreferrer"><strong>10과. 주요 Container 메서드</strong></a></td>
-            <td>if( if ~ elif ~ else ) , for( for ~ else ), while <br> pass, break, continue,</td>
+            <td>Mutable Sequence Type 연산 정리<br> list, set Method</td>
         </tr>
         <tr>
             <td><a href="https://github.com/ykd330/Practice-Python/blob/main/Python_11%EA%B3%BC_Exception_Module_Package.md" target="_blank" rel="noopener noreferrer"><strong>11과. Exception, Module, Package</strong></a></td>
-            <td>if( if ~ elif ~ else ) , for( for ~ else ), while <br> pass, break, continue,</td>
+            <td>try ~ except ~ else ~ finally</td>
         </tr>
         <tr>
             <td><a href="https://github.com/ykd330/Practice-Python/blob/main/Python_%EC%9E%90%EC%8A%B5_%EB%AA%A8%EC%9D%8C.md" target="_blank" rel="noopener noreferrer"><strong>자습 코드 모음</strong></a></td>
