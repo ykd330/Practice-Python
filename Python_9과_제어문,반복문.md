@@ -769,6 +769,7 @@ for i in range(5) :
   <summary>1번 코드 흐름도</summary>
 
 ```Mermaid
+
 sequenceDiagram
     autonumber
     participant Main as Main Loop (i)
@@ -790,6 +791,7 @@ sequenceDiagram
   <summary>2번 코드 흐름도</summary>
   
 ```Mermaid
+
 sequenceDiagram
     autonumber
     participant Main as Main Loop (i)
@@ -807,10 +809,12 @@ sequenceDiagram
 
 ```
 </details>
+
 <details>
   <summary>3번 코드 흐름도</summary>
   
 ```Mermaid
+
 sequenceDiagram
     autonumber
     participant Main as Main Loop (i)
@@ -836,10 +840,12 @@ sequenceDiagram
 
 ```
 </details>
+
 <details>
   <summary>4번 코드 흐름도</summary>
   
 ```Mermaid
+
 sequenceDiagram
     autonumber
     participant Main as Main Loop (i)
@@ -864,11 +870,14 @@ sequenceDiagram
     end
 
 ```
+
 </details>
+
 <details>
   <summary>5번 코드 흐름도</summary>
   
 ```Mermaid
+
 sequenceDiagram
     autonumber
     participant Main as Main Loop (i)
@@ -893,5 +902,6 @@ sequenceDiagram
     end
 
 ```
+
 </details>
 
