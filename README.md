@@ -46,7 +46,7 @@
             <td>if( if ~ elif ~ else ) , for( for ~ else ), while <br> pass, break, continue,</td>
         </tr>
         <tr>
-            <td><a href="" target="_blank" rel="noopener noreferrer"><strong>10과. 주요 Container 메서드</strong></a></td>
+            <td><a href="https://github.com/ykd330/Practice-Python/blob/main/Python_10%EA%B3%BC_%EC%A3%BC%EC%9A%94_Container_Method.md" target="_blank" rel="noopener noreferrer"><strong>10과. 주요 Container 메서드</strong></a></td>
             <td>if( if ~ elif ~ else ) , for( for ~ else ), while <br> pass, break, continue,</td>
         </tr>
         <tr>
