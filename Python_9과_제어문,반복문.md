@@ -17,6 +17,10 @@
     - [예제 10 : 다음 코드의 인쇄 결과를 예측하라](#예제-10--다음-코드의-인쇄-결과를-예측하라)
   - [6. 이중 for문](#6-이중-for문)
     - [예제 14 : 다음 이중 for문을 이용한 코드를 분석하라](#예제-14--다음-이중-for문을-이용한-코드를-분석하라)
+  - [8. 이차원 튜플의 item 인쇄](#8-이차원-튜플의-item-인쇄)
+    - [예제 16 : 다음 이차원 튜플의 내용을 인쇄하는 코드를 분석하라](#예제-16--다음-이차원-튜플의-내용을-인쇄하는-코드를-분석하라)
+  - [9. break, continue 동작](#9-break-continue-동작)
+    - [예제 18 : 다음 코드의 인쇄 결과를 예측하라](#예제-18--다음-코드의-인쇄-결과를-예측하라)
   - [실습 모음](#실습-모음)
     - [실습\[EX6\] 1. 2, 3, 5 배수면 각각 2, 3, 5를 그 외는 0을 리턴하는 함수를 설계하라](#실습ex6-1-2-3-5-배수면-각각-2-3-5를-그-외는-0을-리턴하는-함수를-설계하라)
     - [실습\[EX7\] 2. 성적 기준에 따라 점수를 넣으면 학점을 리턴하는 함수를 설계하라](#실습ex7-2-성적-기준에-따라-점수를-넣으면-학점을-리턴하는-함수를-설계하라)
@@ -25,6 +29,9 @@
     - [실습\[EX12\] 5. 입력 받은 이름이 있는 위치를 모두 인쇄하는 코드를 설계하라](#실습ex12-5-입력-받은-이름이-있는-위치를-모두-인쇄하는-코드를-설계하라)
     - [실습 \[EX13\] 6. 다음 코드의 동작을 분석하고 순수한 for loop로 재설계하라](#실습-ex13-6-다음-코드의-동작을-분석하고-순수한-for-loop로-재설계하라)
     - [실습\[EX15\] 7. print 한번에 \*은 하나만 인쇄하여 다음과 같이 인쇄하도록 하라](#실습ex15-7-print-한번에-은-하나만-인쇄하여-다음과-같이-인쇄하도록-하라)
+    - [실습\[EX17\] 8. 행과 열을 바꿔 다음과 같이 인쇄되도록 이중 for loop로 구현하라](#실습ex17-8-행과-열을-바꿔-다음과-같이-인쇄되도록-이중-for-loop로-구현하라)
+    - [실습\[EX19\] 9. 최대 10개를 담을 수 있는 알밤 바구니에 알밤들을 담으려 한다](#실습ex19-9-최대-10개를-담을-수-있는-알밤-바구니에-알밤들을-담으려-한다)
+    - [실습\[EX20\] 10. 알밤을 종류별로 구분하여 각각의 바구니에 담고자 한다](#실습ex20-10-알밤을-종류별로-구분하여-각각의-바구니에-담고자-한다)
 
 
 
@@ -302,6 +309,101 @@ for i in range(5) :
 *****
 ```
 
+## 8. 이차원 튜플의 item 인쇄
+
+### 예제 16 : 다음 이차원 튜플의 내용을 인쇄하는 코드를 분석하라
+* 인쇄는 item 한 번 찍을 때마다 공백을 넣어서 인쇄되게 end=''을 이용한다.
+> Source Code - index
+```py
+t = ((1,2,3),(4,5),(6,7,8,9))
+
+for i in range(len(t)) :
+    for j in range(len(t[i])) :
+        print(t[i][j], end = ' ')
+```
+> 코드 흐름 분석
+
+* t = ((1,2,3),(4,5),(6,7,8,9)): 길이가 서로 다른(3, 2, 4) 튜플 3개를 담은 2차원 튜플 t를 생성합니다.
+
+* for i in range(len(t)) :: len(t)는 3이므로 바깥 루프 변수 i가 행 인덱스 0, 1, 2를 순회합니다.
+
+* for j in range(len(t[i])) :: 각 행 t[i]의 길이에 맞춰 안쪽 루프 변수 j가 열 인덱스를 순회합니다.
+
+* i = 0 → range(3) (j = 0, 1, 2)
+
+* i = 1 → range(2) (j = 0, 1)
+
+* i = 2 → range(4) (j = 0, 1, 2, 3)
+
+* print(t[i][j], end = ' '): t[i][j]로 해당 위치의 값을 꺼내 공백으로 구분하여 출력합니다. (행이 바뀔 때 별도의 print()가 없으므로 모든 값이 한 줄에 이어집니다.)
+
+>Source Code - item
+```py
+t = ((1,2,3),(4,5),(6,7,8,9))
+
+for y in t :
+    for x in y :
+        print(x, end = ' ')
+```
+> 코드 흐름 분석
+
+* t = ((1,2,3),(4,5),(6,7,8,9)): 동일한 2차원 튜플 t를 생성합니다.
+
+* for y in t :: 인덱스를 거치지 않고 t의 각 행(내부 튜플)을 y에 직접 담아 순회합니다.
+
+* 1회차: y = (1, 2, 3)
+
+* 2회차: y = (4, 5)
+
+* 3회차: y = (6, 7, 8, 9)
+
+* for x in y :: 현재 행 y의 개별 원소를 x에 직접 하나씩 꺼내 순회합니다.
+
+* print(x, end = ' '): 꺼낸 값 x를 공백으로 구분하여 한 줄에 출력합니다.
+
+> 실행 결과
+```
+1 2 3 4 5 6 7 8 9 
+```
+
+## 9. break, continue 동작
+* break 문 : 반복을 중지하고 loop를 탈출한다
+* continue 문 : 나머지 코드 수행을 그만 두고 다시 for로 되돌아 간다.
+
+* 일반적으로 comprehension, map, filter보다 for가 유리한 경우
+  * 반복할 내용에 문장이 있거나 큰 코드를 여러 번 반복할 때
+  * 반복 중에 어떤 조건이 발생하면 반복을 종료할 때 -> break, continue 등 사용
+  * 반복하면서 조건에 따라 분류 또는 다른 동작을 수행할 때
+
+### 예제 18 : 다음 코드의 인쇄 결과를 예측하라
+> Source Code
+```py
+for i in range(10) :
+    if i > 7 : break
+    if not i % 3 : continue
+    print(i)
+print('end => ', i)
+```
+> 코드 흐름 분석
+* for i in range(10) :: 변수 i에 0부터 9까지의 정수를 차례대로 대입하며 반복합니다.
+
+* if i > 7 : break: i가 8이 되면 조건이 True가 되어 break가 실행되고 반복문을 즉시 종료합니다. (단, 종료 시점에 i는 8인 상태로 남습니다.)
+
+* if not i % 3 : continue: i를 3으로 나눈 나머지가 0(즉, 0 또는 3의 배수)이면 not 0이 True가 되어 continue가 실행됩니다. 아래의 print(i)를 건너뛰고 다음 반복으로 바로 이동합니다.
+
+* print(i): 위 두 조건에 걸리지 않은 값(1, 2, 4, 5, 7)만 출력합니다.
+
+* print('end => ', i): 반복문이 break로 빠져나온 직후 실행되며, 마지막으로 i에 저장되어 있던 값 8이 함께 출력됩니다.
+
+> 실행 결과
+```
+1
+2
+4
+5
+7
+end =>  8
+```
 
 ## 실습 모음
 
@@ -765,143 +867,160 @@ for i in range(5) :
 
 > 각 코드 흐름도
 
-<details>
-  <summary>1번 코드 흐름도</summary>
 
-```Mermaid
+### 실습[EX17] 8. 행과 열을 바꿔 다음과 같이 인쇄되도록 이중 for loop로 구현하라
+> Template Code
+```py
+t = ((1,2,3,4),(5,6,7,8),(9,10,11,12))
 
-sequenceDiagram
-    autonumber
-    participant Main as Main Loop (i)
-    participant Star as Star Loop (j)
-    participant Out as Console Output
-
-    loop i = 0 to 4
-        Main->>Star: j = 0 ~ i (총 i+1회 반복)
-        loop j = 0 to i
-            Star->>Out: print('*', end='')
-        end
-        Star-->>Main: 별 출력 완료
-        Main->>Out: print() (줄바꿈)
-    end
-```
-</details>
-
-<details>
-  <summary>2번 코드 흐름도</summary>
-  
-```Mermaid
-
-sequenceDiagram
-    autonumber
-    participant Main as Main Loop (i)
-    participant Star as Star Loop (j)
-    participant Out as Console Output
-
-    loop i = 0 to 4
-        Main->>Star: j = 0 ~ (4-i) (총 5-i회 반복)
-        loop j = 0 to 4 - i
-            Star->>Out: print('*', end='')
-        end
-        Star-->>Main: 별 출력 완료
-        Main->>Out: print() (줄바꿈)
-    end
-
-```
-</details>
-
-<details>
-  <summary>3번 코드 흐름도</summary>
-  
-```Mermaid
-
-sequenceDiagram
-    autonumber
-    participant Main as Main Loop (i)
-    participant Space as Space Loop (j)
-    participant Star as Star Loop (j)
-    participant Out as Console Output
-
-    loop i = 0 to 4
-        Main->>Space: 총 5-(i+1)회 반복 (4 → 0)
-        loop j = 0 to 3 - i
-            Space->>Out: print(' ', end='')
-        end
-        Space-->>Main: 공백 출력 완료
-
-        Main->>Star: 총 i+1회 반복 (1 → 5)
-        loop j = 0 to i
-            Star->>Out: print('*', end='')
-        end
-        Star-->>Main: 별 출력 완료
-
-        Main->>Out: print() (줄바꿈)
-    end
-
-```
-</details>
-
-<details>
-  <summary>4번 코드 흐름도</summary>
-  
-```Mermaid
-
-sequenceDiagram
-    autonumber
-    participant Main as Main Loop (i)
-    participant Space as Space Loop (j)
-    participant Star as Star Loop (j)
-    participant Out as Console Output
-
-    loop i = 0 to 4
-        Main->>Space: 총 i회 반복 (0 → 4)
-        loop j = 0 to i - 1
-            Space->>Out: print(' ', end='')
-        end
-        Space-->>Main: 공백 출력 완료
-
-        Main->>Star: 총 5-i회 반복 (5 → 1)
-        loop j = 0 to 4 - i
-            Star->>Out: print('*', end='')
-        end
-        Star-->>Main: 별 출력 완료
-
-        Main->>Out: print() (줄바꿈)
-    end
-
+# 코드 작성
 ```
 
-</details>
-
-<details>
-  <summary>5번 코드 흐름도</summary>
-  
-```Mermaid
-
-sequenceDiagram
-    autonumber
-    participant Main as Main Loop (i)
-    participant Space as Space Loop (j)
-    participant Star as Star Loop (j)
-    participant Out as Console Output
-
-    loop i = 0 to 4
-        Main->>Space: 총 5-(i+1)회 반복 (4 → 0)
-        loop j = 0 to 3 - i
-            Space->>Out: print(' ', end='')
-        end
-        Space-->>Main: 공백 출력 완료
-
-        Main->>Star: 총 1+(2*i)회 반복 (1 → 3 → 5 → 7 → 9)
-        loop j = 0 to 2 * i
-            Star->>Out: print('*', end='')
-        end
-        Star-->>Main: 별 출력 완료
-
-        Main->>Out: print() (줄바꿈)
-    end
-
+> Source Code
+```py
+num = [ len(x) for x in t ]
+for k in range(len(num)) :
+    for i in range(num[k]) :
+        for j in range(len(t)) :
+            print(t[j][i], end=" ")
+    break
 ```
 
-</details>
+### 실습[EX19] 9. 최대 10개를 담을 수 있는 알밤 바구니에 알밤들을 담으려 한다
+* 공백으로 분리된 정수 m, n을 입력 받는다
+  * m이 n보다 크거나 m이 음수거나 n이 음수일 경우는 "Error"를 출력하고 종료한다
+* m ~ n범위의 수 중에서 다음 조건의 알밤을 저장 한다. n도 포함된다
+  * 알밤은 3과 5의 공통 배수이고 그 외는 다 쭉정이로 판단한다
+  * 바구니는 빈 list로 설계하고 알밤을 발견할 떄마다 추가한다
+  * 단, 알밤은 최대 10개 까지만 담을 수 있으며 10개를 담으면 바구니에 저장을 종료해야 한다
+* 바구니에 담긴 알밤 수를 인쇄하고 다음 줄에 공백으로 분리하여 값들을 인쇄한다.
 
+> Template Code
+```py
+m, n = map(int, input().split())
+l = []
+
+# 코드 작성
+```
+
+> Source Code
+```py
+m, n = map(int, input().split())
+l = []
+
+# 코드 작성
+if not m > 0 or not n > 0  or not m < n : # == if m < 0 or n < 0 or m > n
+    print("Error")
+else :
+    for i in range(m, n + 1) :
+        if not (i % 3 or i % 5) :
+            l.append(i) 
+        if len(l) >= 10 :
+            break
+    print(len(l))
+    print(*l)
+```
+
+> 구현 의도
+* 
+
+> 코드 흐름 분석
+* m, n = map(int, input().split()): 한 줄로 입력받은 두 값을 공백 기준으로 나눈 뒤 int로 변환해 각각 m과 n에 저장합니다.
+
+* l = []: 조건을 만족하는 수(15의 배수)를 담을 빈 리스트 l을 생성합니다.
+
+* if not m > 0 or not n > 0 or not m < n ::
+
+* m이 양수가 아니거나(m <= 0), n이 양수가 아니거나(n <= 0), m이 n보다 작지 않으면(m >= n) "Error"를 출력하고 종료합니다.
+
+* else :: 유효한 범위(0 < m < n)일 때 실행됩니다.
+
+* for i in range(m, n + 1) :: m부터 n까지(양 끝 포함) 1씩 증가하며 순회합니다.
+
+* if not (i % 3 or i % 5) ::
+
+  * i % 3 or i % 5는 둘 중 하나라도 나머지가 있으면(0이 아니면) 참(Truthy)이 됩니다.
+
+  * 따라서 앞에 not을 붙이면 i % 3 == 0이고 동시에 i % 5 == 0인 경우(즉, 15의 배수)에만 True가 됩니다.
+
+  * 조건을 만족하면 l.append(i)로 리스트 l에 추가합니다.
+
+  * if len(l) >= 10 : break: 리스트에 모인 15의 배수가 10개에 도달하면 나머지 구간은 더 이상 확인하지 않고 반복문을 즉시 종료합니다.
+
+* print(len(l)): 찾아낸 15의 배수의 개수(최대 10)를 출력합니다.
+
+* print(*l): 리스트 l을 언패킹(*)해 각 값을 공백으로 구분하여 한 줄로 출력합니다(해당하는 수가 없으면 빈 줄이 출력됩니다).
+
+> 실행 결과
+```
+1 50
+3
+15 30 45
+```
+
+### 실습[EX20] 10. 알밤을 종류별로 구분하여 각각의 바구니에 담고자 한다
+* 공백으로 분리된 정수 m, n을 입력 받는다
+  * m이 n보다 크거나 m이 음수거나 n이 음수일 경우는 "Error"를 출력하고 종료한다
+* m ~ n범위의 수 중에서 다음 조건의 알밤을 저장 한다. n도 포함된다
+  * 공주 알밤 : 3의 배수, 수원 알밤 : 5의 배수, 그 이외엔 쭉정이로 취급한다
+  * 3과 5의 공통 배수일 경우엔 공주 알밤으로 취급한다
+  * 바구니는 빈 list로 설계하고 알밤을 발견할 떄마다 추가한다
+* 바구니에 담긴 알밤 수를 인쇄하고 다음 줄에 공백으로 분리하여 값들을 인쇄한다.
+
+> Source Code
+```py 
+gongju_albam = []
+suwon = []
+
+m, n = map(int, input().split())
+
+# 코드 작성
+if not m > 0 or not n > 0  or not m < n :
+    print("Error")
+else :
+    for i in range(m, n + 1) :
+        if not i % 3:
+            gongju_albam.append(i)
+            continue 
+        if not i % 5:
+            suwon.append(i)
+            continue 
+    print(len(gongju_albam))
+    print(*gongju_albam)
+    print(len(suwon))
+    print(*suwon)
+```
+
+> 코드 흐름 분석
+* gongju_albam = [] / suwon = []: 3의 배수를 담을 리스트 gongju_albam과 5의 배수(단, 3의 배수 제외)를 담을 리스트 suwon을 각각 빈 리스트로 초기화합니다.
+
+* m, n = map(int, input().split()): 한 줄로 입력받은 두 값을 공백 기준으로 나눈 뒤 int로 변환해 각각 m과 n에 저장합니다.
+
+* if not m > 0 or not n > 0 or not m < n : print("Error"):
+
+* m <= 0이거나 n <= 0이거나 m >= n이면 "Error"를 출력하고 종료합니다.
+
+* else :: 유효한 범위(0 < m < n)일 때 실행됩니다.
+
+* for i in range(m, n + 1) :: m부터 n까지(양 끝 포함) 1씩 증가하며 순회합니다.
+
+* if not i % 3:: i가 3의 배수(i % 3 == 0)이면 gongju_albam.append(i)로 추가한 뒤 continue를 실행합니다.
+
+* continue 때문에 아래의 if not i % 5: 검사는 건너뛰고 다음 반복으로 이동합니다.
+
+* 따라서 15, 30 같은 공배수(15의 배수)는 gongju_albam에만 들어가고 suwon에는 들어가지 않습니다.
+
+* if not i % 5:: 앞선 조건(3의 배수)에 걸리지 않은 수 중에서 5의 배수(i % 5 == 0)이면 suwon.append(i)로 추가한 뒤 continue를 실행합니다.
+
+* print(len(gongju_albam)) / print(*gongju_albam): gongju_albam에 저장된 개수와 원소들을 공백으로 구분해 출력합니다.
+
+* print(len(suwon)) / print(*suwon): suwon에 저장된 개수와 원소들을 공백으로 구분해 출력합니다.
+
+> 실행 결과
+```
+1 20
+6
+3 6 9 12 15 18
+3
+5 10 20
+```
