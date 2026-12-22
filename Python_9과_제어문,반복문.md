@@ -1197,7 +1197,7 @@ else :
 
 > Source Code
 ```py
-while(input() != X) :
+while(input() != 'X') :
   print("ERROR")
 else :
   print("EXIT")
