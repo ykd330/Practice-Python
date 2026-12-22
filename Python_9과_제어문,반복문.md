@@ -11,10 +11,17 @@
     - [예제 3 : 다음 두 코드의 결과를 비교하고 elif의 동작을 이해하라](#예제-3--다음-두-코드의-결과를-비교하고-elif의-동작을-이해하라)
   - [3. Pass문](#3-pass문)
     - [예제 4: 다음 코드의 오류 원인을 분석하라](#예제-4-다음-코드의-오류-원인을-분석하라)
+  - [4. for문](#4-for문)
+    - [예제 9 : 다음 코드의 인쇄 결과를 예측하라](#예제-9--다음-코드의-인쇄-결과를-예측하라)
+  - [5. Target List Unpack](#5-target-list-unpack)
+    - [예제 10 : 다음 코드의 인쇄 결과를 예측하라](#예제-10--다음-코드의-인쇄-결과를-예측하라)
   - [실습 모음](#실습-모음)
     - [실습\[EX6\] 1. 2, 3, 5 배수면 각각 2, 3, 5를 그 외는 0을 리턴하는 함수를 설계하라](#실습ex6-1-2-3-5-배수면-각각-2-3-5를-그-외는-0을-리턴하는-함수를-설계하라)
     - [실습\[EX7\] 2. 성적 기준에 따라 점수를 넣으면 학점을 리턴하는 함수를 설계하라](#실습ex7-2-성적-기준에-따라-점수를-넣으면-학점을-리턴하는-함수를-설계하라)
     - [실습\[EX8\] 3. 다음 조건에 맞는 주차장 요금 계산하는 코드를 설계하라](#실습ex8-3-다음-조건에-맞는-주차장-요금-계산하는-코드를-설계하라)
+    - [실습\[EX11\] 4. 전달 받은 iterable의 item들의 합계를 return하는 함수를 설계하라](#실습ex11-4-전달-받은-iterable의-item들의-합계를-return하는-함수를-설계하라)
+    - [실습\[EX12\] 5. 입력 받은 이름이 있는 위치를 모두 인쇄하는 코드를 설계하라](#실습ex12-5-입력-받은-이름이-있는-위치를-모두-인쇄하는-코드를-설계하라)
+    - [실습 \[EX13\] 6. 다음 코드의 동작을 분석하고 순수한 for loop로 재설계하라](#실습-ex13-6-다음-코드의-동작을-분석하고-순수한-for-loop로-재설계하라)
 
 
 
@@ -154,6 +161,123 @@ SyntaxError: invalid syntax. Perhaps you forgot a comma?
 > 오류 발생 원인
 * 문장이 필요한 부분에 문장이 없을 경우 오류 출력
 
+## 4. for문
+* for 문은 특정 문을 반복적으로 수행할 경우 사용된다.
+  * for문 : for target in iterable : 수행문
+  * iterable에서 item을 순차적으로 target에 전달 후 수행문 수행
+### 예제 9 : 다음 코드의 인쇄 결과를 예측하라
+> Source Code
+```py
+for i in range(10) :
+    print(i)
+
+print('end')
+
+t = ("kim", "lee", "park", "lew")
+for i in range(len(t)) : print(t[i])
+for x in t : print(x)
+
+l = [(1,2), (3,4), (5,6), (7,8)]
+
+for x in l :
+    print(x)
+```
+> 코드 흐름 분석
+
+* for i in range(10) : print(i): range(10)이 생성하는 0부터 9까지의 정수를 i에 차례대로 대입하며 한 줄에 하나씩 출력합니다.
+
+* print('end'): 첫 번째 반복문이 완전히 끝난 뒤, 들여쓰기 바깥에 있는 코드이므로 'end'를 한 번 출력합니다.
+
+* t = ("kim", "lee", "park", "lew"): 문자열 4개를 담은 튜플 t를 생성합니다.
+
+* for i in range(len(t)) : print(t[i]): len(t)는 4이므로 range(4)(0, 1, 2, 3)를 순회하며 인덱스 t[i]로 튜플의 각 요소에 접근해 출력합니다.
+
+* for x in t : print(x): 인덱스를 거치지 않고 튜플 t의 요소 자체를 x에 하나씩 직접 꺼내어 출력합니다(위 반복문과 결과는 동일).
+
+* l = [(1,2), (3,4), (5,6), (7,8)]: 2개의 정수로 이루어진 튜플 4개를 원소로 갖는 리스트 l을 생성합니다.
+
+* for x in l : print(x): 리스트 l을 순회하며 각 원소(튜플 자체)를 x에 담아 (1, 2)부터 (7, 8)까지 한 줄에 하나씩 출력합니다.
+
+> 실행 결과
+```
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+end
+kim
+lee
+park
+lew
+kim
+lee
+park
+lew
+(1, 2)
+(3, 4)
+(5, 6)
+(7, 8)
+```
+
+## 5. Target List Unpack
+* for문의 target list는 iterable의 item으로 binding되는 변수이다.
+  * target list는 unpack, 부분 unpack 등이 모두 가능
+
+### 예제 10 : 다음 코드의 인쇄 결과를 예측하라
+> Source Code
+```py
+t1 = ((1,2),'AB', ['hello', 100], (3.14, 'pi'))
+t2 = ([1,2,3,4],('kim','lee','park'),(-1, -2))
+
+for a, b in t1 :
+    print(a, b)
+
+for a, b, *c in t2 :
+    print(a, b, c)
+
+for a, *b, c in t2 :
+    print(a, b, c)
+
+for i, x in enumerate('ABCD') :
+    print(i, x)
+```
+> 코드 흐름 분석
+* t1 = ((1,2),'AB', ['hello', 100], (3.14, 'pi')): 각각 길이가 2인 이터러블 객체 4개(튜플, 문자열, 리스트, 튜플)를 원소로 갖는 튜플 t1을 생성합니다.
+
+* t2 = ([1,2,3,4],('kim','lee','park'),(-1, -2)): 길이가 각각 4, 3, 2인 이터러블 객체 3개를 원소로 갖는 튜플 t2를 생성합니다.
+
+* for a, b in t1 : print(a, b): t1의 각 원소를 꺼내면서 언패킹(Unpacking)하여 첫 번째 요소는 a, 두 번째 요소는 b에 대입한 뒤 출력합니다. 문자열 'AB'도 시퀀스이므로 'A', 'B'로 분리됩니다.
+
+* for a, b, *c in t2 : print(a, b, c): 앞의 두 요소를 각각 a, b에 넣고, 나머지 요소를 모두 리스트로 묶어 c에 담습니다. 마지막 원소 (-1, -2)처럼 남는 요소가 없으면 c는 빈 리스트([])가 됩니다.
+
+* for a, *b, c in t2 : print(a, b, c): 첫 번째 요소는 a, 마지막 요소는 c에 넣고, 중간에 남는 모든 요소를 리스트로 묶어 b에 담습니다. 마지막 원소 (-1, -2)는 중간에 남는 요소가 없으므로 b는 빈 리스트([])가 됩니다.
+
+* for i, x in enumerate('ABCD') : print(i, x): enumerate('ABCD')가 (0, 'A'), (1, 'B'), (2, 'C'), (3, 'D') 형태의 튜플 쌍을 순차 생성하며, 이를 i(인덱스)와 x(문자)로 언패킹해 출력합니다.
+
+
+> 실행 결과
+```
+1 2
+A B
+hello 100
+3.14 pi
+1 2 [3, 4]
+kim lee ['park']
+-1 -2 []
+1 [2, 3] 4
+kim ['lee'] park
+-1 [] -2
+0 A
+1 B
+2 C
+3 D
+```
 
 ## 실습 모음
 
@@ -348,4 +472,174 @@ print(fee(time))
 ```
 601
 17900
+```
+
+### 실습[EX11] 4. 전달 받은 iterable의 item들의 합계를 return하는 함수를 설계하라
+* for loop로 합계를 구해야 하며 Built-in함수인 sum, len을 사용하면 안됨
+> Template Code
+```py
+def my_sum(y) :
+ 
+
+x = map(int, input().split())
+print(my_sum(x))
+```
+
+> Source Code
+```py
+def my_sum(y) :
+    s = 0 
+    for i in y :
+        s += i
+    return s
+
+x = map(int, input().split())
+print(my_sum(x))
+```
+
+> 구현 의도
+* x에 정수를 입력 받음 - input으로 받은 숫자형 문자열을 정수형으로 변환 ( map(...) )
+* my_sum함수 정의 : parameter는 y
+  * 합을 저장할 s 선언 ( s = 0 )
+  * y에 저장된 값을 하나씩 i로 꺼내 s에 더함( for i in y : ...)
+  * s를 return함
+* my_sum함수의 return 값을 출력
+
+> 코드 흐름 분석
+* def my_sum(y) :: 이터러블 객체 y를 매개변수로 받아 내부 원소들의 합을 계산해 반환하는 함수를 정의합니다.
+
+  * s = 0: 누적 합을 저장할 지역 변수 s를 0으로 초기화합니다.
+
+  * for i in y : s += i: y에서 원소를 하나씩 꺼내 s에 차례대로 더합니다.
+
+  * return s: 반복문이 끝나면 최종 누적 합 s를 호출 측으로 반환하고 함수를 종료합니다.
+
+* x = map(int, input().split()): 한 줄 입력을 공백 기준으로 나눈 뒤, 각 문자열을 int로 변환하는 규칙을 가진 map 이터레이터 객체를 생성해 x에 바인딩합니다. (이 시점에는 아직 int() 변환이 실행되지 않습니다.)
+
+* print(my_sum(x)):
+
+  * my_sum(x)가 호출되면 for i in y가 실행되는 동안 이터레이터 x에서 정수가 하나씩 지연 평가(lazy evaluation)되어 꺼내지고 s에 더해집니다.
+
+  * 반환된 총합을 print()로 출력합니다. (참고: x는 이터레이터이므로 이 과정에서 모두 소모되어, 이후 x를 다시 순회하면 값이 남아 있지 않습니다.)
+
+> 실행 결과
+```
+8 10 25 4 30 -7
+70
+```
+
+### 실습[EX12] 5. 입력 받은 이름이 있는 위치를 모두 인쇄하는 코드를 설계하라
+* 튜플 t에 여러 개의 문자열들이 저장되어 있고 찾을 문자열 's'를 입력 받는다
+* t에서 문자열 s가 들어있는 인덱스 번호를 모두 인쇄하라
+  * 찾고자 하는 문자열 s는 없을 수도 있고, 여러 개일 수도 있으며 모두 찾아야 한다
+> Template Code
+```py
+t = ('kim','lee','park','kim','song','lee')
+
+# 코드 작성
+```
+
+> Source Code
+```py
+t = ('kim','lee','park','kim','song','lee')
+
+# 코드 작성
+n = input()
+for i, name in enumerate(t) :
+    if(name == n) : print(i)
+
+# print(*[i for i, x in enumerate(t) if x == n], sep="\n") <- Generator와 filter를 이용한 식
+
+# p = 0
+# for i in range(0, t.count(n)) :
+#     f = t.index(s, p)
+#     print(f)
+#     p = f + 1
+```
+> 구현의도
+* n으로 찾을 이름을 입력받음 ( n = input() )
+* enumerate 함수로 list 't'의 각 item에 index를 입력 ( for i, name in  enumerate(t) )
+* i, name으로 각각 unpack하여 name == n인 조건을 검사( if(name == n) )
+* if문 만족 시 i를 print ( : print(i) )
+
+
+> 코드 흐름 분석
+* t = ('kim','lee','park','kim','song','lee'): 문자열 6개(일부 중복 포함)를 담은 튜플 t를 생성합니다.
+
+* n = input(): 표준 입력으로 찾을 이름 문자열을 한 줄 받아 n에 저장합니다.
+
+* for i, name in enumerate(t) :: enumerate(t)가 (0, 'kim'), (1, 'lee'), (2, 'park'), (3, 'kim'), (4, 'song'), (5, 'lee') 형태의 (인덱스, 이름) 튜플을 순차 생성하며, 이를 i와 name으로 언패킹해 반복합니다.
+
+* if(name == n) : print(i): 현재 순회 중인 name이 입력받은 n과 같으면 해당 인덱스 i를 출력합니다. t.index(n)과 달리 끝까지 순회하므로 중복된 이름이 모두 몇 번 인덱스에 있는지 전부 출력됩니다.
+
+
+> 실행 결과
+```
+kim
+0
+3
+```
+### 실습 [EX13] 6. 다음 코드의 동작을 분석하고 순수한 for loop로 재설계하라
+* 입력 n을 받고 다음 줄에 공백으로 분리된 n개의 정수를 받는다
+* 정수 중에서 값이 10 이상인 것을 선별하여 list로 저장한 후 개수와 값들을 인쇄한다
+> List comprehension
+```py
+l = [x for x in map(int, input().split()) if x >= 10]
+```
+
+> Template Code
+```py
+n = int(input())
+x = map(int, input().split())
+box = []
+
+# 코드 작성
+
+print(len(box))
+print(*box) 
+```
+
+> Source Code
+```py
+n = int(input())
+x = map(int, input().split())
+box = []
+
+# 코드 작성
+for i in x :
+    if ( i >= 10) : 
+        box.append(i)
+
+print(len(box))
+print(*box) 
+```
+
+> 구현 의도
+* x에 입력된 item들을 하나씩 꺼냄(for i in x)
+  * if문으로 i 가 10 이상인 값들을 찾음 ( if( i >= 10) )
+    * 10 이상인 i값을 list 'box'에 추가 (box.append(i))
+
+> 코드 흐름 분석
+* n = int(input()): 첫 번째 줄에서 입력받을 정수의 개수를 정수로 변환해 n에 저장합니다(이후 코드에서는 사용되지 않고 첫 줄 입력을 소비하는 역할만 합니다).
+
+* x = map(int, input().split()): 두 번째 줄 입력을 공백 기준으로 나눈 뒤, 각 문자열을 int로 변환하는 규칙을 가진 map 이터레이터 객체를 생성해 x에 바인딩합니다.
+
+* box = []: 조건을 만족하는 값들을 모아둘 빈 리스트 box를 생성합니다.
+
+* for i in x :: 이터레이터 x에서 정수를 하나씩 지연 평가(lazy evaluation)로 꺼내 i에 대입하며 반복합니다.
+
+  * if ( i >= 10) :: 현재 값 i가 10 이상인지 검사합니다.
+
+  * box.append(i): 조건이 참이면 box 리스트의 끝에 i를 추가합니다.
+
+* print(len(box)): box에 저장된(10 이상인) 원소의 개수를 출력합니다.
+
+* print(*box): box 리스트를 언패킹(*)하여 저장된 값들을 공백으로 구분해 한 줄로 출력합니다(만족하는 값이 없으면 빈 줄이 출력됩니다).
+
+> 실행 결과
+```
+5
+8 10 25 4 30
+3
+10 25 30
 ```
