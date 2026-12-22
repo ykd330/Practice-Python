@@ -42,7 +42,7 @@
             <td>if, for, 다양한 Generator</td>
         </tr>
         <tr>
-            <td><a href="" target="_blank" rel="noopener noreferrer"><strong>9과. 제어문, 반복문</strong></a></td>
+            <td><a href="https://github.com/ykd330/Practice-Python/blob/main/Python_9%EA%B3%BC_%EC%A0%9C%EC%96%B4%EB%AC%B8%2C%EB%B0%98%EB%B3%B5%EB%AC%B8.md" target="_blank" rel="noopener noreferrer"><strong>9과. 제어문, 반복문</strong></a></td>
             <td>if( if ~ elif ~ else ) , for( for ~ else ), while <br> pass, break, continue,</td>
         </tr>
         <tr>
