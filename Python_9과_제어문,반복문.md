@@ -15,6 +15,8 @@
     - [예제 9 : 다음 코드의 인쇄 결과를 예측하라](#예제-9--다음-코드의-인쇄-결과를-예측하라)
   - [5. Target List Unpack](#5-target-list-unpack)
     - [예제 10 : 다음 코드의 인쇄 결과를 예측하라](#예제-10--다음-코드의-인쇄-결과를-예측하라)
+  - [6. 이중 for문](#6-이중-for문)
+    - [예제 14 : 다음 이중 for문을 이용한 코드를 분석하라](#예제-14--다음-이중-for문을-이용한-코드를-분석하라)
   - [실습 모음](#실습-모음)
     - [실습\[EX6\] 1. 2, 3, 5 배수면 각각 2, 3, 5를 그 외는 0을 리턴하는 함수를 설계하라](#실습ex6-1-2-3-5-배수면-각각-2-3-5를-그-외는-0을-리턴하는-함수를-설계하라)
     - [실습\[EX7\] 2. 성적 기준에 따라 점수를 넣으면 학점을 리턴하는 함수를 설계하라](#실습ex7-2-성적-기준에-따라-점수를-넣으면-학점을-리턴하는-함수를-설계하라)
@@ -22,6 +24,7 @@
     - [실습\[EX11\] 4. 전달 받은 iterable의 item들의 합계를 return하는 함수를 설계하라](#실습ex11-4-전달-받은-iterable의-item들의-합계를-return하는-함수를-설계하라)
     - [실습\[EX12\] 5. 입력 받은 이름이 있는 위치를 모두 인쇄하는 코드를 설계하라](#실습ex12-5-입력-받은-이름이-있는-위치를-모두-인쇄하는-코드를-설계하라)
     - [실습 \[EX13\] 6. 다음 코드의 동작을 분석하고 순수한 for loop로 재설계하라](#실습-ex13-6-다음-코드의-동작을-분석하고-순수한-for-loop로-재설계하라)
+    - [실습\[EX15\] 7. print 한번에 \*은 하나만 인쇄하여 다음과 같이 인쇄하도록 하라](#실습ex15-7-print-한번에-은-하나만-인쇄하여-다음과-같이-인쇄하도록-하라)
 
 
 
@@ -278,6 +281,27 @@ kim ['lee'] park
 2 C
 3 D
 ```
+
+## 6. 이중 for문
+
+### 예제 14 : 다음 이중 for문을 이용한 코드를 분석하라
+> Source Code
+```py
+for i in range(5) :
+    for j in range(5) :
+        print('*', end = '')
+    print()
+```
+
+> 실행 결과
+```
+*****
+*****
+*****
+*****
+*****
+```
+
 
 ## 실습 모음
 
@@ -582,7 +606,7 @@ kim
 ### 실습 [EX13] 6. 다음 코드의 동작을 분석하고 순수한 for loop로 재설계하라
 * 입력 n을 받고 다음 줄에 공백으로 분리된 n개의 정수를 받는다
 * 정수 중에서 값이 10 이상인 것을 선별하여 list로 저장한 후 개수와 값들을 인쇄한다
-> List comprehension
+> List comprehension - 기존 코드
 ```py
 l = [x for x in map(int, input().split()) if x >= 10]
 ```
@@ -643,3 +667,231 @@ print(*box)
 3
 10 25 30
 ```
+
+### 실습[EX15] 7. print 한번에 *은 하나만 인쇄하여 다음과 같이 인쇄하도록 하라
+
+<table>
+  <thead>
+    <th>1</th>
+    <th>2</th>
+    <th>3</th>
+    <th>4</th>
+    <th>5</th>
+  </thead>
+  <tbody>
+    <td><pre><code>
+*
+**
+***
+****
+*****
+    <code></pre></td>
+    <td><pre><code>
+*****
+****
+***
+**
+*
+    <code></pre></td>
+    <td><pre><code>
+    *
+   **
+  ***
+ ****
+*****
+    <code></pre></td>
+    <td><pre><code>
+*****
+ ****
+  ***
+   **
+    *
+    <code></pre></td>
+    <td><pre><code>
+    *
+   ***
+  *****
+ *******
+*********
+    <code></pre></td>
+  </tbody>
+</table>
+
+> 1번 Source Code
+```py
+for i in range(5) :
+    for j in range(i + 1) :
+        print('*', end = '')
+    print()
+```
+
+> 2번 Source Code
+```py
+for i in range(5) :
+    for j in range(5 - i) :
+        print('*', end = '')
+    print()
+```
+
+> 3번 Source Code
+```py
+for i in range(5) :
+    for j in range(5 - (i + 1)) :
+        print(' ', end = '')
+    for j in range(i + 1) :
+        print('*', end = '')
+    print()
+```
+
+> 4번 Source Code
+```py
+for i in range(5) :
+    for j in range(i) :
+        print(' ', end = '')
+    for j in range(5 - i) :
+        print('*', end = '')
+    print()
+```
+
+> 5번 Source Code
+```py
+for i in range(5) :
+    for j in range(5 - (i + 1)) :
+        print(' ', end = '')
+    for j in range(1 + (2 * i)) :
+        print('*', end = '')
+    print()
+```
+
+> 각 코드 흐름도
+
+<details>
+  <summary>1번 코드 흐름도</summary>
+
+```Mermaid
+sequenceDiagram
+    autonumber
+    participant Main as Main Loop (i)
+    participant Star as Star Loop (j)
+    participant Out as Console Output
+
+    loop i = 0 to 4
+        Main->>Star: j = 0 ~ i (총 i+1회 반복)
+        loop j = 0 to i
+            Star->>Out: print('*', end='')
+        end
+        Star-->>Main: 별 출력 완료
+        Main->>Out: print() (줄바꿈)
+    end
+```
+</details>
+
+<details>
+  <summary>2번 코드 흐름도</summary>
+  
+```Mermaid
+sequenceDiagram
+    autonumber
+    participant Main as Main Loop (i)
+    participant Star as Star Loop (j)
+    participant Out as Console Output
+
+    loop i = 0 to 4
+        Main->>Star: j = 0 ~ (4-i) (총 5-i회 반복)
+        loop j = 0 to 4 - i
+            Star->>Out: print('*', end='')
+        end
+        Star-->>Main: 별 출력 완료
+        Main->>Out: print() (줄바꿈)
+    end
+
+```
+</details>
+<details>
+  <summary>3번 코드 흐름도</summary>
+  
+```Mermaid
+sequenceDiagram
+    autonumber
+    participant Main as Main Loop (i)
+    participant Space as Space Loop (j)
+    participant Star as Star Loop (j)
+    participant Out as Console Output
+
+    loop i = 0 to 4
+        Main->>Space: 총 5-(i+1)회 반복 (4 → 0)
+        loop j = 0 to 3 - i
+            Space->>Out: print(' ', end='')
+        end
+        Space-->>Main: 공백 출력 완료
+
+        Main->>Star: 총 i+1회 반복 (1 → 5)
+        loop j = 0 to i
+            Star->>Out: print('*', end='')
+        end
+        Star-->>Main: 별 출력 완료
+
+        Main->>Out: print() (줄바꿈)
+    end
+
+```
+</details>
+<details>
+  <summary>4번 코드 흐름도</summary>
+  
+```Mermaid
+sequenceDiagram
+    autonumber
+    participant Main as Main Loop (i)
+    participant Space as Space Loop (j)
+    participant Star as Star Loop (j)
+    participant Out as Console Output
+
+    loop i = 0 to 4
+        Main->>Space: 총 i회 반복 (0 → 4)
+        loop j = 0 to i - 1
+            Space->>Out: print(' ', end='')
+        end
+        Space-->>Main: 공백 출력 완료
+
+        Main->>Star: 총 5-i회 반복 (5 → 1)
+        loop j = 0 to 4 - i
+            Star->>Out: print('*', end='')
+        end
+        Star-->>Main: 별 출력 완료
+
+        Main->>Out: print() (줄바꿈)
+    end
+
+```
+</details>
+<details>
+  <summary>5번 코드 흐름도</summary>
+  
+```Mermaid
+sequenceDiagram
+    autonumber
+    participant Main as Main Loop (i)
+    participant Space as Space Loop (j)
+    participant Star as Star Loop (j)
+    participant Out as Console Output
+
+    loop i = 0 to 4
+        Main->>Space: 총 5-(i+1)회 반복 (4 → 0)
+        loop j = 0 to 3 - i
+            Space->>Out: print(' ', end='')
+        end
+        Space-->>Main: 공백 출력 완료
+
+        Main->>Star: 총 1+(2*i)회 반복 (1 → 3 → 5 → 7 → 9)
+        loop j = 0 to 2 * i
+            Star->>Out: print('*', end='')
+        end
+        Star-->>Main: 별 출력 완료
+
+        Main->>Out: print() (줄바꿈)
+    end
+
+```
+</details>
+
